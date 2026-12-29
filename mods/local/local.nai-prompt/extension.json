@@ -1,0 +1,8 @@
+{
+  "id": "local.nai-prompt",
+  "name": "NAI 分角色提示词",
+  "description": "仅在使用 NovelAI V4/V5 的 native/official 接口时生效：把画面描述转换成 base + 每个角色独立 char_captions。ComfyUI / relay / 其他服务自动跳过并使用宿主扁平 tag。",
+  "type": "extension",
+  "version": "1.0.0",
+  "apiVersion": 1
+}

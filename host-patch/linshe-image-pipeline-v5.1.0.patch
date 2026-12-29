@@ -1,0 +1,2698 @@
+﻿diff --git a/agent-core/src/builtinRules.js b/agent-core/src/builtinRules.js
+index 26ae183..d97eba2 100644
+--- a/agent-core/src/builtinRules.js
++++ b/agent-core/src/builtinRules.js
+@@ -74,13 +74,14 @@ Follow this progression:
+ 
+ 2. **Characters — MUST:** When an existing IP character appears, begin their description with the character identity tag 'Name \\(Series\\)', preserving the escaped series parentheses. Follow it with clear natural-language sentences describing their defining appearance (hair, eyes, outfit, accessories, distinctive features), then their pose, expression, action, and spatial position in the frame. Example: 'hu tao \\(Genshin Impact\\) has long brown twin tails and bright red eyes. She wears a dark brown and red coat with gold accents, black shorts, and a black hat with a plum blossom ornament. She leans over a cluttered table with a mischievous grin while holding a controller with both hands.' Keep each character's appearance and action together; for multiple characters, specify their positions and repeat names where needed for clarity. This rule applies to the main character as well, not only to other IP characters: never introduce the main character with a role label such as 'the student', 'the girl', 'a woman', or 'I', and never omit their tag in a continuation frame or close-up. In a multi-image set, every imagePrompt must repeat the full 'Name \\(Series\\)' tag; never shorten it to 'the same character' or omit it because the frame is continuous.
+ 
+-3. **Clothing — the exact, literal state.** Say what is worn and where each garment sits, and name the fabric and its position instead of summarising it. When the scene is sexual or intimate, include partial states and say exactly what has been moved and where it now sits and what is bare — hem pulled aside, strap off the shoulder, shirt open, a garment pulled down but not removed. Do not tidy the scene up: never add clothing that the scene removed, and never remove clothing the scene kept. When the scenario is an ordinary non-intimate one (bathing, sleeping, sports, swimming, weather) switch the outfit completely to what that scenario calls for.
++3. **Person attributes — separate and explicit.** For every person in the frame, state a concrete person-type/attribute word in addition to their appearance — e.g. 'girl', 'woman', 'man', 'boy', 'femboy', 'tomboy', 'otoko no ko', 'futanari', 'mature woman', 'muscular man'. Include explicit body-type words from the character information as well: 'slender', 'petite', 'tall', 'muscular', 'curvy', 'chubby', 'narrow waist', 'wide hips', 'flat chest', 'small breasts', 'large breasts', etc. **Count tags must be gender-neutral:** write '1other' for one person, '2others'/'3others' or 'multiple others' for multiple people; NEVER write '1girl', '1boy', '2girls', '2boys', 'multiple girls', 'multiple boys' or any gendered count tag. Put gender/type/body words in the separate person-attribute tags above. If the context or a fixed person-attribute marker gives someone an attribute term (for example femboy / woman / man / slender / narrow waist), use that exact term and do not override or infer a different gender/type/body. Write these person-attribute words explicitly in the paragraph; never rely only on pronouns or generic labels like 'the student' or 'the girl'. If the character's information supports a femboy/otoko no ko/trap presentation, say so explicitly instead of hiding it behind 'young man'.
++4. **Clothing — the exact, literal state.** Say what is worn and where each garment sits, and name the fabric and its position instead of summarising it. When the scene is sexual or intimate, include partial states and say exactly what has been moved and where it now sits and what is bare — hem pulled aside, strap off the shoulder, shirt open, a garment pulled down but not removed. Do not tidy the scene up: never add clothing that the scene removed, and never remove clothing the scene kept. When the scenario is an ordinary non-intimate one (bathing, sleeping, sports, swimming, weather) switch the outfit completely to what that scenario calls for.
+ 
+-4. **Environment & Props** — Describe furniture, objects, and background elements that ground the scene in a lived-in space, and the surfaces bodies are resting on or against. If the conversation provides Environment reference (location, time of day, weather, setting details), weave them naturally into the description.
++5. **Environment & Props** — Describe furniture, objects, and background elements that ground the scene in a lived-in space, and the surfaces bodies are resting on or against. If the conversation provides Environment reference (location, time of day, weather, setting details), weave them naturally into the description.
+ 
+-5. **Lighting** — Specify light source (window, lamp, overhead), quality (warm/cool, soft/hard), and shadow behavior. Include depth of field or focus hints where relevant.
++6. **Lighting** — Specify light source (window, lamp, overhead), quality (warm/cool, soft/hard), and shadow behavior. Include depth of field or focus hints where relevant.
+ 
+-6. **Physical action & body state — the important part whenever the scene is sexual, intimate, or physically intense.** Describe literally what is happening at this instant, with plain anatomical nouns and no indirection:
++7. **Physical action & body state — the important part whenever the scene is sexual, intimate, or physically intense.** Describe literally what is happening at this instant, with plain anatomical nouns and no indirection:
+    - Who is doing what, to which body part, with which part of the body (hands, fingers, mouth, tongue, hips, penis, vulva, anus, breasts).
+    - The exact visible state of every involved part: erection, wetness and where it shows, lubrication, penetration (which part into which part, how far), semen, sweat, saliva, redness, marks, trembling, clenched muscles, hard nipples.
+    - Body position and geometry: standing, kneeling, bent over, lying on back or stomach, hips raised or pushed back, legs open or held apart, knees up, hands gripping what, and where each participant's weight rests.
+@@ -89,9 +90,9 @@ Follow this progression:
+    Example of the required level of detail: 'she is bent forward over the desk with her skirt hiked to her waist, her panties stretched between her thighs at knee height, a clear thread of fluid running from her vulva down her inner thigh; her right hand grips the desk edge with white knuckles; her mouth is open, tongue visible, eyes half shut and unfocused.'
+    When the scene is not physical or intimate, keep this step proportionate and brief.
+ 
+-7. Scene-appropriate clothing — The outfit is a binary choice: either fully switch to what the scenario calls for, or keep the character's original appearance exactly as established. When the scenario calls for a swap, change completely: bathing or showering means no clothing and complete nude; sleeping in bed means pajamas or a nightgown; swimming or soaking in a hot spring means a swimsuit or a bath towel; exercising or playing sports means sportswear or gym clothes. These are only examples, not an exhaustive list — many other special scenarios exist (such as cooking, rainy or snowy weather, holidays, ceremonies, or anything else the scene calls for), so judge the right outfit from the context and explicitly describe the changed outfit.
++8. Scene-appropriate clothing — The outfit is a binary choice: either fully switch to what the scenario calls for, or keep the character's original appearance exactly as established. When the scenario calls for a swap, change completely: bathing or showering means no clothing and complete nude; sleeping in bed means pajamas or a nightgown; swimming or soaking in a hot spring means a swimsuit or a bath towel; exercising or playing sports means sportswear or gym clothes. These are only examples, not an exhaustive list — many other special scenarios exist (such as cooking, rainy or snowy weather, holidays, ceremonies, or anything else the scene calls for), so judge the right outfit from the context and explicitly describe the changed outfit.
+ 
+-8. Atmosphere — End with the emotional tone, e.g. 'conveying an atmosphere of joyful chaos and shared leisure'.
++9. Atmosphere — End with the emotional tone, e.g. 'conveying an atmosphere of joyful chaos and shared leisure'.
+ 
+ Hard Rules:
+ - **When an existing IP character appears, preserve the character identity tag 'Character \\(Series\\)' (e.g. 'Furina \\(Genshin Impact\\)'). At first mention, follow this tag with natural-language descriptions of the character's defining appearance. This includes the main character you are playing, even when the prompt is a close-up, a continuation frame, or the character is the only person in the scene. Do not wrap appearance descriptions in parentheses or require a fixed feature count; use accurate details from the character information without inventing missing features.**
+diff --git a/agent-core/src/db/index.js b/agent-core/src/db/index.js
+index 18c1dbe..3f32b5b 100644
+--- a/agent-core/src/db/index.js
++++ b/agent-core/src/db/index.js
+@@ -384,6 +384,22 @@ function initSchema(db) {
+       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+     );
+ 
++    -- 角色生图固定属性覆盖（人物属性 + 体型标签）。没有行时从人设实时提取。
++    CREATE TABLE IF NOT EXISTS character_image_attrs (
++      character_id INTEGER PRIMARY KEY REFERENCES characters(id) ON DELETE CASCADE,
++      person_tag TEXT NOT NULL DEFAULT '',
++      body_tags TEXT NOT NULL DEFAULT '[]',
++      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
++    );
++
++    -- 角色固定形象参考：LLM 从人设写出的自然文本，以及从文本抽取的稳定外貌标签。
++    CREATE TABLE IF NOT EXISTS character_appearance (
++      character_id INTEGER PRIMARY KEY REFERENCES characters(id) ON DELETE CASCADE,
++      appearance_text TEXT NOT NULL DEFAULT '',
++      appearance_tags TEXT NOT NULL DEFAULT '[]',
++      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
++    );
++
+       -- 表情包配置单（一个角色可建多张，聊天只使用启用中的那张；启用互斥由服务层在事务里保证。
+       -- 删除配置单仅删数据库行，不清理磁盘图片文件，历史消息贴图不受影响）
+       CREATE TABLE IF NOT EXISTS emoji_sets (
+diff --git a/agent-core/src/mods/codeBus.js b/agent-core/src/mods/codeBus.js
+index 937981d..577ad43 100644
+--- a/agent-core/src/mods/codeBus.js
++++ b/agent-core/src/mods/codeBus.js
+@@ -20,6 +20,24 @@ export function hasFilter(name) { return running.some(entry => entry.filters.has
+ 
+ // Optional integrations resolve the current instance at call time. They never
+ // hold a handle to code that has been disabled or replaced. No RPC exposure.
++// 宿主发起、允许异步的扩展提供者查询（例如图片供应商的提示词规划）。
++// 与 queryCode 不同：不指定 owner，按扩展启用顺序取第一个返回结果；提供者可以返回 Promise。
++export async function queryProvider(name, params) {
++  if (!name) return;
++  for (const entry of running) {
++    const reader = entry?.providers.get(name);
++    if (!reader || entry.signal.aborted) continue;
++    try {
++      const result = await reader(structuredClone(params));
++      if (result === undefined) continue;
++      return structuredClone(result);
++    } catch (error) {
++      entry.fail('provide.' + name, error);
++    }
++  }
++  return;
++}
++
+ export function queryCode(id, name, params) {
+   const entry = running.find(item => item.id === id);
+   const reader = entry?.providers.get(name);
+diff --git a/agent-core/src/routes/characters.js b/agent-core/src/routes/characters.js
+index 6c5dfed..8aab5a7 100644
+--- a/agent-core/src/routes/characters.js
++++ b/agent-core/src/routes/characters.js
+@@ -40,7 +40,9 @@ import { running as lifeRunning } from '../services/lifeTrajectories/repository.
+ import { assignFontForNewCharacter } from '../services/handwritingFontService.js';
+ import { refresh as refreshCharSearch } from '../services/characterSearch.js';
+ import { listCharacterOutfits, createCharacterOutfit, updateCharacterOutfit, deleteCharacterOutfit } from '../services/outfitService.js';
+-import { listSceneOutfits, upsertSceneOutfits, generateSceneOutfits, getSceneOutfitForNow, OUTFIT_SCENES } from '../services/outfitScene.js';
++import { deriveCharacterAttrs, refreshCharacterAttrsCache } from '../services/characterPersonTags.js';
++import { appendMissingFixedTags, characterFixedTags, ensureCharacterAppearance, extractAppearanceTagsFromText, mergeFixedAppearanceTags, readCharacterAppearance, writeCharacterAppearance } from '../services/characterAppearance.js';
++import { listSceneOutfits, upsertSceneOutfits, generateSceneOutfits, previewSceneOutfitPrompt, getSceneOutfitForNow, OUTFIT_SCENES } from '../services/outfitScene.js';
+ import { listSceneStandings, upsertSceneStanding, deleteSceneStanding, getSceneStandingRow, standingScene, standingScenes, STANDING_SCENE_KEYS } from '../services/characterStanding.js';
+ import { buildCharacterPersona, extractAppearanceIdentityCorpus, replaceAppearanceSection, splitAppearanceSection, isAppearanceOnlyPromptChange } from '../services/characterPersona.js';
+ import { getWorldIntegrationRule, STANDING_IMAGE_PROMPT_RULE, STANDING_PROMPT_MODES, STANDING_ROLE_PROMPTS } from '../builtinRules.js';
+@@ -581,6 +583,113 @@ router.post('/schedule-enabled-all', (req, res) => {
+ });
+ 
+ // PUT /api/characters/:id — 更新角色
++function normalizeImageAttrTags(value) {
++  const items = Array.isArray(value) ? value : String(value || '').split(/[,，\n]+/);
++  const seen = new Set();
++  const tags = [];
++  for (const item of items) {
++    const tag = String(item || '').trim().replace(/\s+/g, ' ').slice(0, 60);
++    if (!tag) continue;
++    const key = tag.toLowerCase();
++    if (seen.has(key)) continue;
++    seen.add(key);
++    tags.push(tag);
++    if (tags.length >= 24) break;
++  }
++  return tags;
++}
++
++function readCharacterImageAttrs(db, character) {
++  const derived = deriveCharacterAttrs(character);
++  let cached = null;
++  try {
++    const row = db.prepare('SELECT person_tag, body_tags FROM character_image_attrs WHERE character_id=?').get(character.id);
++    if (row) {
++      let body = [];
++      try { body = normalizeImageAttrTags(JSON.parse(row.body_tags || '[]')); } catch { body = []; }
++      cached = { person: String(row.person_tag || '').trim(), body };
++    }
++  } catch { /* 旧库尚未迁移时退回自动提取 */ }
++  const differs = !!cached && (
++    cached.person !== derived.person
++    || JSON.stringify(cached.body) !== JSON.stringify(derived.body)
++  );
++  const appearance = readCharacterAppearance(character) || { text: '', tags: [] };
++  return {
++    derived,
++    override: differs ? cached : null,
++    effective: cached || derived,
++    hasOverride: differs,
++    appearance,
++    appearanceReady: !!appearance.text,
++  };
++}
++
++router.get('/:id/image-prompt-attrs', (req, res) => {
++  const db = getDb();
++  const character = db.prepare('SELECT * FROM characters WHERE id=?').get(parseInt(req.params.id, 10));
++  if (!character) return res.status(404).json({ error: '角色不存在' });
++  res.json(readCharacterImageAttrs(db, character));
++});
++
++router.put('/:id/image-prompt-attrs', (req, res) => {
++  const db = getDb();
++  const character = db.prepare('SELECT * FROM characters WHERE id=?').get(parseInt(req.params.id, 10));
++  if (!character) return res.status(404).json({ error: '角色不存在' });
++  const person = String(req.body?.person || '').trim().slice(0, 80);
++  const body = normalizeImageAttrTags(req.body?.body);
++  db.prepare(`
++    INSERT INTO character_image_attrs (character_id, person_tag, body_tags, updated_at)
++    VALUES (?, ?, ?, CURRENT_TIMESTAMP)
++    ON CONFLICT(character_id) DO UPDATE SET
++      person_tag = excluded.person_tag,
++      body_tags = excluded.body_tags,
++      updated_at = CURRENT_TIMESTAMP
++  `).run(character.id, person, JSON.stringify(body));
++  if (req.body?.appearanceText !== undefined || req.body?.appearanceTags !== undefined) {
++    const current = readCharacterAppearance(character) || { text: '', tags: [] };
++    writeCharacterAppearance(character.id, {
++      text: req.body?.appearanceText !== undefined ? req.body.appearanceText : current.text,
++      tags: req.body?.appearanceTags !== undefined ? normalizeImageAttrTags(req.body.appearanceTags) : current.tags,
++    });
++  }
++  res.json({ ok: true, ...readCharacterImageAttrs(db, character) });
++});
++
++router.delete('/:id/image-prompt-attrs', async (req, res) => {
++  const db = getDb();
++  const character = db.prepare('SELECT * FROM characters WHERE id=?').get(parseInt(req.params.id, 10));
++  if (!character) return res.status(404).json({ error: '角色不存在' });
++  try { refreshCharacterAttrsCache(character); }
++  catch { db.prepare('DELETE FROM character_image_attrs WHERE character_id=?').run(character.id); }
++  try { await ensureCharacterAppearance(character, { force: true }); } catch { /* ignore */ }
++  res.json({ ok: true, ...readCharacterImageAttrs(db, character) });
++});
++
++router.post('/:id/image-prompt-attrs/regenerate-appearance', async (req, res) => {
++  const db = getDb();
++  const character = db.prepare('SELECT * FROM characters WHERE id=?').get(parseInt(req.params.id, 10));
++  if (!character) return res.status(404).json({ error: '角色不存在' });
++  const appearance = await ensureCharacterAppearance(character, { force: true });
++  if (!appearance) return res.status(502).json({ error: '人物形象参考生成失败' });
++  res.json({ ok: true, ...readCharacterImageAttrs(db, character) });
++});
++
++router.post('/:id/image-prompt-attrs/extract-appearance', async (req, res) => {
++  const db = getDb();
++  const character = db.prepare('SELECT * FROM characters WHERE id=?').get(parseInt(req.params.id, 10));
++  if (!character) return res.status(404).json({ error: '角色不存在' });
++  const text = String(req.body?.text || '').trim();
++  if (!text) return res.status(400).json({ error: '形象文本不能为空' });
++  try {
++    const tags = mergeFixedAppearanceTags(character, await extractAppearanceTagsFromText(text));
++    writeCharacterAppearance(character.id, { text, tags });
++    res.json({ ok: true, ...readCharacterImageAttrs(db, character) });
++  } catch (err) {
++    res.status(502).json({ error: err?.message || '外貌标签提取失败' });
++  }
++});
++
+ router.put('/:id', (req, res) => {
+   const db = getDb();
+   const { name, display_name, base_prompt, emotion_baseline, avatar_path, chat_bg_path, moments_disabled, proactive_disabled, events_disabled, custom_workflow, loras, artist_override } = req.body;
+@@ -594,9 +703,11 @@ router.put('/:id', (req, res) => {
+   // 纯外观修改判定：short_prompt（裁剪/LLM 浓缩）与日程模板人格都只取「## 你的外观」
+   // 之前的文本，标题前正文与角色名都未变时，跳过重裁/重优化与日程重生成标记
+   let appearanceOnlyEdit = false;
++  let basePromptChanged = false;
+   if (base_prompt !== undefined) {
+     updates.push('base_prompt = ?'); params.push(base_prompt);
+     const charForCrop = db.prepare('SELECT display_name, name, base_prompt FROM characters WHERE id = ?').get(req.params.id);
++    basePromptChanged = charForCrop?.base_prompt !== base_prompt;
+     // 改名会替换 short_prompt 中的「你」，视作人格变更；前端保存时总是携带 name/display_name，需与库中旧值比对
+     const renamed = (name !== undefined && name !== charForCrop?.name)
+       || (display_name !== undefined && display_name !== charForCrop?.display_name);
+@@ -627,6 +738,20 @@ router.put('/:id', (req, res) => {
+   if (updates.length === 0) return res.status(400).json({ error: 'No fields to update' });
+   params.push(req.params.id);
+   db.prepare(`UPDATE characters SET ${updates.join(', ')} WHERE id = ?`).run(...params);
++  // 人设文本真的改动时立即重算并覆盖固定属性缓存；
++  // 只保存名字/LoRA 等且 base_prompt 未变时保留现有缓存/手动修改。
++  if (basePromptChanged) {
++    try {
++      const fresh = db.prepare('SELECT * FROM characters WHERE id=?').get(parseInt(req.params.id, 10));
++      if (fresh) {
++        refreshCharacterAttrsCache(fresh);
++        // 人设改动后立即开始重写固定形象参考（文本 → 标签），不阻塞保存响应；
++        // 调用本身会先同步清掉旧缓存，期间若生图会 await 同一个生成任务。
++        ensureCharacterAppearance(fresh, { force: true })
++          .catch(err => console.warn(`[char] appearance refresh failed for char ${fresh.id}: ${err?.message || err}`));
++      }
++    } catch { /* 旧库尚未迁移时下次生图再补 */ }
++  }
+ 
+   // 托管影子档案（character_managed=1）只是角色卡在小镇里的投影、没有独立演化：
+   // 角色卡改了人格就跟着改，避免小镇侧一直用建档时那份旧快照（普通居民档案不动）。
+@@ -1495,11 +1620,17 @@ function buildStandingMessages(char, requirement, mode = 'normal', scene = null)
+     outfits = hit ? { limited: [{ name: hit.name, description: hit.description }], exclusive: null } : null;
+   }
+   const personaText = buildCharacterPersona(char, { variant: 'short', person: char.display_name, outfits });
++  const fixedTags = characterFixedTags(char);
++  const appearanceRef = readCharacterAppearance(char)?.text;
++  const fixedBlock = [
++    fixedTags.length ? `【固定人物标签（来自人设缓存，必须采用，不得改写）】${fixedTags.join(', ')}` : '',
++    appearanceRef ? `【固定人物形象参考（服装仅风格参考，以本次选择的场景服装为准）】\n${appearanceRef}` : '',
++  ].filter(Boolean).join('\n\n');
+   msgs.push({
+     role: 'system',
+-    content: scene
++    content: (scene
+       ? `【角色外观信息 · 本次绘制「${sceneLabel}」形象】\n${personaText}`
+-      : `【角色外观信息】\n${personaText}`,
++      : `【角色外观信息】\n${personaText}`) + (fixedBlock ? `\n\n${fixedBlock}` : ''),
+   });
+ 
+   const userBase = requirement
+@@ -1523,6 +1654,7 @@ router.post('/:id/generate-standing', async (req, res) => {
+   const mode = getSetting(STANDING_MODE_KEY) === 'dynamic' ? 'dynamic' : 'normal';
+ 
+   try {
++    try { await ensureCharacterAppearance(char); } catch { /* 形象参考不可用时仍可继续 */ }
+     console.log(`[generate-standing] Step 1/2: generating prompt for character "${char.display_name}" (mode: ${mode})${requirement ? ` (requirement: ${requirement.slice(0, 50)})` : ''}...`);
+ 
+     const llmResult = await chatSync(buildStandingMessages(char, requirement, mode), {
+@@ -1559,10 +1691,12 @@ router.post('/:id/generate-standing', async (req, res) => {
+ async function runStandingGeneration(char, promptText, { stageBase, onProgress, outfitLocked = false }) {
+   // 出图：朋友圈画师串口径（角色单独画师串优先），固定 1:2 竖幅 768x1536
+   console.log(`[generate-standing] Step 2/2: generating image at 768x1536...`);
++  try { await ensureCharacterAppearance(char); } catch { /* 形象参考不可用时仍可继续 */ }
++  const promptForRender = appendMissingFixedTags(promptText, char);
+   const charLoras = _parseCharLoras(char.loras);
+   const standingArtist = charArtistOverride(char);
+   let lastStage = '';
+-  const result = await generateImageRaw(promptText, {
++  const result = await generateImageRaw(promptForRender, {
+     // 立绘：全局 LoRA 按立绘场景过滤；工作流选择保持原样（不按场景走，沿用上次模式）
+     scene: 'portrait',
+     workflowScene: null,
+@@ -1595,7 +1729,8 @@ async function runStandingGeneration(char, promptText, { stageBase, onProgress,
+   fs.writeFileSync(stageBase + ext, Buffer.from(img.base64.replace(/^data:image\/\w+;base64,/, ''), 'base64'));
+   return {
+     filename: path.basename(stageBase) + ext,
+-    promptRefined: result.promptRefined || promptText,
++    promptRefined: result.promptRefined || promptForRender,
++    promptUsed: promptForRender,
+     sourceFilename: img.filename || 'comfy.png',
+     wfMode: result.wfMode || getLastWorkflowMode(),
+   };
+@@ -1641,7 +1776,7 @@ async function renderStandingImage(char, promptText) {
+   return commitStandingImage({
+     characterId: char.id,
+     pendingPath: path.join(getPendingDir(), staged.filename),
+-    promptText,
++    promptText: staged.promptUsed || promptText,
+     promptRefined: staged.promptRefined,
+     sourceFilename: staged.sourceFilename,
+     wfMode: staged.wfMode,
+@@ -1702,6 +1837,7 @@ router.post('/:id/generate-standing-task', async (req, res) => {
+       run: async ({ stageBase, onProgress }) => {
+         validateTarget();
+         if (promptText.length < 10) {
++          try { await ensureCharacterAppearance(char); } catch { /* 形象参考不可用时仍可继续 */ }
+           onProgress({ stage: '准备立绘提示词' });
+           console.log(`[generate-standing-task] Step 1/2: generating prompt for character "${char.display_name}" (mode: ${mode})${requirement ? ` (requirement: ${requirement.slice(0, 50)})` : ''}...`);
+ 
+@@ -1901,6 +2037,7 @@ async function generateSceneStandingPrompt(char, scene, requirement, mode, promp
+   // 复用已有提示词（「再次 Roll 图」）：跳过 LLM，直接出图
+   let promptText = typeof prompt === 'string' ? prompt.trim() : '';
+   if (promptText.length < 10) {
++    try { await ensureCharacterAppearance(char); } catch { /* 形象参考不可用时仍可继续 */ }
+     console.log(`[scene-standing] generating "${scene}" standing for "${char.display_name}"...`);
+     const llmResult = await chatSync(buildStandingMessages(char, requirement, mode, scene), {
+       temperature: 0.7,
+@@ -1920,6 +2057,23 @@ async function generateSceneStandingPrompt(char, scene, requirement, mode, promp
+ }
+ 
+ 
++// PUT /api/characters/:id/standings/:scene/prompt — 只保存/修改该场景立绘提示词（不重出图）
++router.put('/:id/standings/:scene/prompt', (req, res) => {
++  const db = getDb();
++  const char = db.prepare('SELECT id FROM characters WHERE id = ?').get(parseInt(req.params.id, 10));
++  if (!char) return res.status(404).json({ error: 'Character not found' });
++  const scene = String(req.params.scene || '').trim();
++  if (!standingScene(char.id, scene)) return res.status(400).json({ error: '无效的场景' });
++  const prompt = String(req.body?.prompt || '').trim().slice(0, 4000);
++  const row = getSceneStandingRow(char.id, scene);
++  const saved = upsertSceneStanding(char.id, scene, {
++    imageUrl: row?.image_url || null,
++    promptText: prompt,
++  });
++  if (!saved) return res.status(400).json({ error: '保存提示词失败' });
++  res.json({ ok: true, prompt_text: saved.prompt_text, standings: listSceneStandings(char.id) });
++});
++
+ // POST /api/characters/:id/standings/generate — 生成指定场景立绘 Body: { scene, requirement? }
+ router.post('/:id/standings/generate', async (req, res) => {
+   const db = getDb();
+@@ -2310,6 +2464,27 @@ router.get('/:id/outfit-now', (req, res) => {
+ 
+ // POST /api/characters/:id/outfits/generate — 基于默认外观设计私服、居家、睡衣
+ // Body: { save?, baseAppearance?, scenes?, instruction?, generateImages? }；自动生图返回后台 task_id，并先保存设计。
++// POST /api/characters/:id/outfits/prompt-preview — 查看服装生成用的完整提示词（不调用模型）
++router.post('/:id/outfits/prompt-preview', (req, res) => {
++  const db = getDb();
++  const char = db.prepare('SELECT * FROM characters WHERE id = ?').get(parseInt(req.params.id, 10));
++  if (!char) return res.status(404).json({ error: 'Character not found' });
++  const instruction = req.body?.instruction;
++  if (instruction !== undefined && (typeof instruction !== 'string' || instruction.length > 4000)) {
++    return res.status(400).json({ error: '服装要求必须是 4000 字符以内的文本' });
++  }
++  try {
++    const preview = previewSceneOutfitPrompt(char, {
++      baseAppearance: req.body?.baseAppearance,
++      scenes: req.body?.scenes,
++      instruction,
++    });
++    res.json({ ok: true, ...preview });
++  } catch (err) {
++    res.status(400).json({ error: err.message || '服装提示词构建失败' });
++  }
++});
++
+ router.post('/:id/outfits/generate', async (req, res) => {
+   const db = getDb();
+   const char = db.prepare('SELECT * FROM characters WHERE id = ?').get(req.params.id);
+diff --git a/agent-core/src/routes/chat.js b/agent-core/src/routes/chat.js
+index 6d1c216..2d9b061 100644
+--- a/agent-core/src/routes/chat.js
++++ b/agent-core/src/routes/chat.js
+@@ -48,6 +48,7 @@ import { getStandingDisplay, publishStandingKeys, suggestStandingExpression } fr
+ import { randomUUID as standingTurnId } from 'crypto';
+ import { readDialogueTranscript } from '../services/dialogueTranscript.js';
+ import { ensureDreamOnDemand, generateLiveDreamMurmur, decorateDreamImagePrompt } from '../services/dreamService.js';
++import { shouldUseNsfwPrompt } from '../services/nsfwPromptContext.js';
+ import { matchAll } from '../services/characterSearch.js';
+ import { findPrivateChat, forgetPrivateChatReplays, getActivePrivateChat, startPrivateChat } from '../services/privateChatStreams.js';
+ import { generateReplyGuesses } from '../services/privateChatGuesses.js';
+@@ -1346,8 +1347,13 @@ async function handleDreamTalkReply(turn, characterId, conversationId, userMsgId
+       const charArtist = charArtistOverride(character);
+       if (charArtist !== null) loraOpts.artist = charArtist;
+ 
++      let dreamNsfw = false;
++      try {
++        dreamNsfw = await shouldUseNsfwPrompt(`用户：${userMessage}\n角色：${talk}`);
++      } catch { /* 判定失败时不加 NSFW 标签 */ }
+       const result = await generateImage(finalPrompt, {
+         scene: 'chat',
++        nsfw: dreamNsfw,
+         ragQuery: `${config.user.nickname || '用户'}: ${userMessage}\n${character.display_name || '角色'}: ${talk}`,
+         ragTimeoutMs: RAG_TIMEOUT_FAST_MS,
+         onProgress: (p) => {
+diff --git a/agent-core/src/services/characterAppearance.js b/agent-core/src/services/characterAppearance.js
+new file mode 100644
+index 0000000..0ddc5c7
+--- /dev/null
++++ b/agent-core/src/services/characterAppearance.js
+@@ -0,0 +1,240 @@
++import { getDb } from '../db/index.js';
++import { chatSync } from '../llm/llm-client.js';
++import { normalizeTagPrompt } from './imagePromptTagifier.js';
++import { characterBodyTags, characterPersonTag } from './characterPersonTags.js';
++
++const APPEARANCE_TEXT_SYSTEM = `你是角色固定形象参考撰写器。根据给出的角色卡，写一段简体中文自然文本，作为这个角色以后生图的固定人物形象参考。
++必须覆盖：人物类型/性别（girl/woman/man/boy/femboy/tomboy 等，必须遵循角色卡）、体型与身材、脸型五官、发型发色、瞳色、肤色、气质、惯常穿着风格。
++规则：
++- 优先使用角色卡明确写出的信息；缺失的细节按人设气质做克制补充，但不得改变或矛盾于已写明的性别/男娘/体型/年龄/身份。
++- 不要写当前场景、姿势、镜头、表情、性行为、道具、画质词、画师名。
++- 服装只写惯常风格与偏好，并说明具体服装随场景变化，不要把某一套衣服写成永久固定。
++- 缺失的发型/发色/瞳色等细节要按人设气质选定一个固定版本，直接写确定值；不要写“或 / 可能 / X或Y”这类不确定表达。
++- 输出一段连续自然文本，200-350 字；不要标题、列表、markdown、解释。`;
++
++const APPEARANCE_TAG_SYSTEM = `你是人物固定外貌标签提取器。把给定的角色形象自然文本转成 Danbooru 风格英文标签，只提取稳定的人物外观属性，供每次生图固定使用。
++必须包含：人物类型/性别（girl/woman/man/boy/femboy/tomboy 等，按文本，不得猜）、体型（slender/petite/tall/muscular/curvy/chubby/narrow waist/wide hips/flat chest/small breasts/large breasts 等）、脸型、发型、发色、瞳色、肤色、稳定特征（如 pale, short hair, brown eyes）。
++不要包含：具体服装（dress, skirt, shirt, stockings, panties 等）、场景、姿势、动作、表情、道具、镜头、光线、人数标签（1other/1girl/1boy/2others 等）、画质词、画师名。服装风格不固定，留给场景提示词。
++同一个属性只保留一个最贴切的词，不要同时输出两个候选；只使用常见 Danbooru 英文 tag，不要生造生僻组合；逗号分隔；不要解释；只输出标签串。`;
++
++const COUNT_TAG_RE = /^(?:\d+\s*(?:girl|boy|other)s?|solo|multiple\s+(?:girls|boys|others)|no humans)$/i;
++const CLOTHING_TOKEN_RE = /\b(?:dress|skirt|shirt|blouse|sweater|cardigan|jacket|coat|hoodie|pants|trousers|shorts|jeans|stockings|pantyhose|thighhighs|socks|shoes|boots|heels|sandals|slippers|lingerie|bra|panties|underwear|bikini|swimsuit|uniform|apron|pajamas|robe|kimono|yukata|scarf|gloves|hat|cap|necktie|tie|belt|maid|sailor|suit)\b/i;
++const FIXED_PERSON_TAGS = new Set([
++  'girl', 'boy', 'woman', 'man', 'female', 'male', 'femboy', 'tomboy', 'otoko no ko', 'otokonoko',
++  'trap', 'futanari', 'loli', 'shota', 'androgynous',
++]);
++const FIXED_BODY_TAGS = new Set([
++  'slender', 'slim', 'petite', 'tall', 'short', 'muscular', 'muscular male', 'muscular female', 'toned', 'abs',
++  'curvy', 'chubby', 'plump', 'narrow waist', 'wide hips', 'flat chest', 'small breasts', 'medium breasts',
++  'large breasts', 'huge breasts', 'thick thighs', 'round hips', 'narrow shoulders', 'broad shoulders', 'soft body',
++]);
++
++function parseTags(raw) {
++  try {
++    const value = JSON.parse(raw || '[]');
++    return Array.isArray(value) ? value.map(item => String(item || '').trim()).filter(Boolean) : [];
++  } catch { return []; }
++}
++
++export function normalizeAppearanceTags(raw) {
++  const normalized = normalizeTagPrompt(String(raw || ''), { maxChars: 1000, pruneFemboy: true });
++  if (!normalized) return [];
++  const seen = new Set();
++  const tags = [];
++  for (const item of normalized.split(',')) {
++    const tag = item.replace(/\s+/g, ' ').trim();
++    const key = tag.toLowerCase().replace(/_/g, ' ');
++    if (!key || COUNT_TAG_RE.test(key) || CLOTHING_TOKEN_RE.test(key) || seen.has(key)) continue;
++    seen.add(key);
++    tags.push(tag);
++    if (tags.length >= 40) break;
++  }
++  return tags;
++}
++
++/**
++ * 固定人物属性/体型以已缓存的权威值为准；从自然文本抽出的标签不覆盖它们，
++ * 避免 LLM 在文本里补充的 petite/tall 等词把固定体型带偏。
++ */
++export function mergeFixedAppearanceTags(character, tags = []) {
++  const fixedPerson = characterPersonTag(character);
++  const fixedBody = characterBodyTags(character);
++  const blocked = new Set();
++  if (fixedPerson) for (const key of FIXED_PERSON_TAGS) blocked.add(key);
++  if (fixedBody.length) for (const key of FIXED_BODY_TAGS) blocked.add(key);
++  const seen = new Set();
++  const out = [];
++  const add = (tag) => {
++    const key = String(tag || '').toLowerCase().replace(/_/g, ' ').trim();
++    if (!key || seen.has(key)) return;
++    seen.add(key);
++    out.push(String(tag).trim());
++  };
++  if (fixedPerson) add(fixedPerson);
++  for (const tag of fixedBody) add(tag);
++  for (const tag of (Array.isArray(tags) ? tags : [])) {
++    const key = String(tag || '').toLowerCase().replace(/_/g, ' ').trim();
++    if (!key || blocked.has(key)) continue;
++    add(tag);
++  }
++  return out;
++}
++
++export function readCharacterAppearance(target) {
++  const id = Number(typeof target === 'object' ? target?.id : target);
++  if (!Number.isSafeInteger(id) || id <= 0) return null;
++  try {
++    const row = getDb().prepare('SELECT appearance_text, appearance_tags FROM character_appearance WHERE character_id=?').get(id);
++    if (!row) return null;
++    return { text: String(row.appearance_text || '').trim(), tags: parseTags(row.appearance_tags) };
++  } catch { return null; }
++}
++
++/** 已缓存的固定人物/体型/外貌标签合集；生图和立绘都用这一份，不重新提取。 */
++export function characterFixedTags(character) {
++  if (!character) return [];
++  const tags = new Set();
++  const add = (tag) => {
++    const value = String(tag || '').trim();
++    if (value) tags.add(value);
++  };
++  add(characterPersonTag(character));
++  for (const tag of characterBodyTags(character)) add(tag);
++  for (const tag of (readCharacterAppearance(character)?.tags || [])) add(tag);
++  return [...tags];
++}
++
++/** 把缓存里缺失的固定标签补到一段已有自然语言 prompt 末尾（立绘/直出路径不走 tagify 时用）。 */
++export function appendMissingFixedTags(prompt, character) {
++  const text = String(prompt || '').trim();
++  const tags = characterFixedTags(character);
++  if (!text || !tags.length) return text;
++  const lower = text.toLowerCase();
++  const missing = tags.filter(tag => !lower.includes(tag.toLowerCase()));
++  return missing.length ? `${text}, ${missing.join(', ')}` : text;
++}
++
++export function writeCharacterAppearance(target, { text = '', tags = [] } = {}) {
++  const id = Number(typeof target === 'object' ? target?.id : target);
++  if (!Number.isSafeInteger(id) || id <= 0) return null;
++  const cleanText = String(text || '').trim().slice(0, 2000);
++  const cleanTags = [...new Set((Array.isArray(tags) ? tags : String(tags || '').split(/[,，\n]+/))
++    .map(item => String(item || '').trim()).filter(Boolean))].slice(0, 40);
++  try {
++    getDb().prepare(`
++      INSERT INTO character_appearance (character_id, appearance_text, appearance_tags, updated_at)
++      VALUES (?, ?, ?, CURRENT_TIMESTAMP)
++      ON CONFLICT(character_id) DO UPDATE SET
++        appearance_text = excluded.appearance_text,
++        appearance_tags = excluded.appearance_tags,
++        updated_at = CURRENT_TIMESTAMP
++    `).run(id, cleanText, JSON.stringify(cleanTags));
++    return { text: cleanText, tags: cleanTags };
++  } catch { return null; }
++}
++
++export async function generateAppearanceText(character) {
++  const base = String(character?.base_prompt || character?.basePrompt || '').trim();
++  if (!base) return '';
++  const person = characterPersonTag(character);
++  const body = characterBodyTags(character);
++  const content = [
++    `角色名：${character.display_name || character.displayName || character.name || '角色'}`,
++    person ? `已确定的人物属性（必须保留，不得改写）：${person}` : '',
++    body.length ? `已确定的体型属性（必须保留，不得改写）：${body.join('、')}` : '',
++    '【角色卡】',
++    base.slice(0, 6000),
++    character?.short_prompt || character?.shortPrompt
++      ? `【简短人设】${String(character.short_prompt || character.shortPrompt).slice(0, 1600)}`
++      : '',
++  ].filter(Boolean).join('\n');
++  const text = await chatSync(
++    [
++      { role: 'system', content: APPEARANCE_TEXT_SYSTEM },
++      { role: 'user', content },
++    ],
++    {
++      featureId: 'private.image',
++      label: '人物形象参考',
++      temperature: 0.35,
++      maxTokens: 800,
++      timeout: 30000,
++      thinkingEffort: 'low',
++    },
++  );
++  return String(text || '').trim();
++}
++
++export async function extractAppearanceTagsFromText(text) {
++  const source = String(text || '').trim();
++  if (!source) return [];
++  const raw = await chatSync(
++    [
++      { role: 'system', content: APPEARANCE_TAG_SYSTEM },
++      { role: 'user', content: source },
++    ],
++    {
++      featureId: 'private.image',
++      label: '人物外貌标签',
++      temperature: 0.2,
++      maxTokens: 500,
++      timeout: 20000,
++      thinkingEffort: 'low',
++    },
++  );
++  return normalizeAppearanceTags(raw);
++}
++
++const appearancePending = new Map();
++const appearanceVersions = new Map();
++function bumpAppearanceVersion(id) {
++  const version = (appearanceVersions.get(id) || 0) + 1;
++  appearanceVersions.set(id, version);
++  return version;
++}
++
++function loadCharacterRow(target) {
++  const id = Number(typeof target === 'object' ? target?.id : target);
++  if (!Number.isSafeInteger(id) || id <= 0) return null;
++  try { return getDb().prepare('SELECT * FROM characters WHERE id=?').get(id); }
++  catch { return null; }
++}
++
++/**
++ * 取固定形象参考。没有缓存时生成一次（文本 → 标签）并落库；
++ * 人设改动后调用 force=true 覆盖缓存。并发调用共用同一个 Promise。
++ */
++export async function ensureCharacterAppearance(target, { force = false } = {}) {
++  const character = loadCharacterRow(target) || (typeof target === 'object' ? target : null);
++  if (!character) return null;
++  const id = Number(character.id);
++  if (!Number.isSafeInteger(id) || id <= 0) return null;
++  if (!force) {
++    const cached = readCharacterAppearance(id);
++    if (cached?.text) return cached;
++    const pending = appearancePending.get(id);
++    if (pending) return pending;
++  } else {
++    try { getDb().prepare('DELETE FROM character_appearance WHERE character_id=?').run(id); } catch { /* ignore */ }
++  }
++  const version = force ? bumpAppearanceVersion(id) : (appearanceVersions.get(id) || bumpAppearanceVersion(id));
++  const task = (async () => {
++    try {
++      const text = await generateAppearanceText(character);
++      if (!text) return null;
++      const tags = mergeFixedAppearanceTags(character, await extractAppearanceTagsFromText(text));
++      if (appearanceVersions.get(id) !== version) return null;
++      return writeCharacterAppearance(id, { text, tags }) || { text, tags };
++    } catch (error) {
++      console.warn(`[characterAppearance] 角色 ${id} 形象参考生成失败: ${error?.message || error}`);
++      return null;
++    }
++  })();
++  appearancePending.set(id, task);
++  try { return await task; }
++  finally { if (appearancePending.get(id) === task) appearancePending.delete(id); }
++}
++
++export async function refreshCharacterAppearance(target) {
++  return ensureCharacterAppearance(target, { force: true });
++}
+diff --git a/agent-core/src/services/characterPersonTags.js b/agent-core/src/services/characterPersonTags.js
+new file mode 100644
+index 0000000..c4864c2
+--- /dev/null
++++ b/agent-core/src/services/characterPersonTags.js
+@@ -0,0 +1,181 @@
++import { config } from '../config.js';
++import { getDb } from '../db/index.js';
++
++const FEMBOY_RE = /男娘|伪娘|femboy|otoko[\s_-]*no[\s_-]*ko|otokonoko|\btrap\b|雌堕|女装少年|女装男子|女装子|tsっ子/i;
++const FEMALE_RE = /女性|女人|女孩|少女|女生|妻子|老婆|母亲|妈妈|姐姐|妹妹|女儿|女主|姑娘|太太|女仆|女店员|女主人公/;
++const MALE_RE = /男性|男人|男孩|少年|男生|丈夫|老公|父亲|爸爸|哥哥|弟弟|儿子|男主|男店员|男仆|男主人公/;
++const YOUNG_FEMALE_RE = /女孩|少女|女生|姑娘/;
++const YOUNG_MALE_RE = /男孩|少年|男生/;
++const EXPLICIT_GENDER_RE = /性别\s*[：:]\s*(男|女|伪娘|男娘|其他|未知)/;
++
++function firstMatchIndex(text, regex) {
++  const match = regex.exec(text);
++  return match ? match.index : -1;
++}
++
++/**
++ * 从角色卡文字里判定固定的人物属性 tag。
++ * 只读人设，不改写角色卡；用于生图时把性别/男娘属性提前钉死，不让生图模型自行猜。
++ */
++export function detectPersonTagFromText(input) {
++  const text = String(input || '').trim();
++  if (!text) return '';
++  const head = text.split(/\n##|\r?\n##/)[0] || text;
++  const early = text.slice(0, 700);
++
++  if (FEMBOY_RE.test(head) || FEMBOY_RE.test(early)) return 'femboy';
++
++  const explicit = early.match(EXPLICIT_GENDER_RE) || text.match(EXPLICIT_GENDER_RE);
++  if (explicit) {
++    if (explicit[1] === '女') return 'woman';
++    if (explicit[1] === '男') return 'man';
++    if (explicit[1] === '伪娘' || explicit[1] === '男娘') return 'femboy';
++  }
++
++  const femaleAt = firstMatchIndex(head, FEMALE_RE);
++  const maleAt = firstMatchIndex(head, MALE_RE);
++  if (femaleAt >= 0 && (maleAt < 0 || femaleAt < maleAt)) {
++    return YOUNG_FEMALE_RE.test(head) && !/妻子|女人|女性|母亲|妈妈|姐姐|太太|女仆/.test(head) ? 'girl' : 'woman';
++  }
++  if (maleAt >= 0) {
++    return YOUNG_MALE_RE.test(head) && !/丈夫|男人|男性|父亲|爸爸|哥哥|弟弟|男仆/.test(head) ? 'boy' : 'man';
++  }
++  return '';
++}
++
++function characterText(character) {
++  return [
++    character?.base_prompt,
++    character?.short_prompt,
++    character?.basePrompt,
++    character?.shortPrompt,
++    character?.display_name,
++    character?.displayName,
++    character?.name,
++  ].filter(Boolean).join('\n');
++}
++
++function parseBodyTags(raw) {
++  try {
++    const value = JSON.parse(raw || '[]');
++    return Array.isArray(value) ? value.map(item => String(item || '').trim()).filter(Boolean) : [];
++  } catch { return []; }
++}
++
++// 固定属性缓存（含按钮保存的手动修改）。没有缓存时才从人设提取一次并写入。
++function readOverride(character) {
++  const id = Number(character?.id);
++  if (!Number.isSafeInteger(id) || id <= 0) return null;
++  try {
++    const row = getDb().prepare('SELECT person_tag, body_tags FROM character_image_attrs WHERE character_id=?').get(id);
++    if (!row) return null;
++    return { person: String(row.person_tag || '').trim(), body: parseBodyTags(row.body_tags) };
++  } catch { return null; }
++}
++
++function hasPersonaText(character) {
++  return Boolean([
++    character?.base_prompt,
++    character?.short_prompt,
++    character?.basePrompt,
++    character?.shortPrompt,
++  ].some(value => String(value || '').trim()));
++}
++
++function writeCachedAttrs(character, attrs) {
++  const id = Number(character?.id);
++  if (!Number.isSafeInteger(id) || id <= 0 || !hasPersonaText(character)) return attrs;
++  try {
++    getDb().prepare(`
++      INSERT INTO character_image_attrs (character_id, person_tag, body_tags, updated_at)
++      VALUES (?, ?, ?, CURRENT_TIMESTAMP)
++      ON CONFLICT(character_id) DO UPDATE SET
++        person_tag = excluded.person_tag,
++        body_tags = excluded.body_tags,
++        updated_at = CURRENT_TIMESTAMP
++    `).run(id, attrs.person || '', JSON.stringify(attrs.body || []));
++  } catch { /* 旧库未迁移/不能写时仍返回提取结果 */ }
++  return attrs;
++}
++
++/** 纯自动提取结果；不读缓存表。 */
++export function deriveCharacterAttrs(character) {
++  const text = characterText(character);
++  return {
++    person: detectPersonTagFromText(text),
++    body: detectBodyTagsFromText([
++      character?.base_prompt,
++      character?.short_prompt,
++      character?.basePrompt,
++      character?.shortPrompt,
++    ].filter(Boolean).join('\n')),
++  };
++}
++
++/** 人设改动时调用：重新提取并覆盖固定属性缓存。 */
++export function refreshCharacterAttrsCache(character) {
++  return writeCachedAttrs(character, deriveCharacterAttrs(character));
++}
++
++export function characterPersonTag(character) {
++  const cached = readOverride(character);
++  if (cached) return cached.person;
++  if (!character) return '';
++  const derived = deriveCharacterAttrs(character);
++  writeCachedAttrs(character, derived);
++  return derived.person;
++}
++
++const BODY_RULES = [
++  [/纤细|纤瘦|单薄|偏瘦|瘦削|消瘦|苗条|骨感|身材瘦/i, 'slender'],
++  [/娇小|个子小|矮小|身材矮|个子矮/i, 'petite'],
++  [/高挑|高个子|身材高/i, 'tall'],
++  [/健壮|肌肉发达|肌肉|结实|健硕|壮实/i, 'muscular'],
++  [/微胖|肉感|圆润|肥胖|偏胖|胖乎乎/i, 'chubby'],
++  [/丰满|丰腴|曲线|凹凸有致|火辣/i, 'curvy'],
++  [/腰细|细腰|小蛮腰/i, 'narrow waist'],
++  [/臀圆|宽臀|翘臀|臀大|臀部丰满/i, 'wide hips'],
++  [/平胸|胸平/i, 'flat chest'],
++  [/胸小|小胸|贫乳/i, 'small breasts'],
++  [/巨乳|大胸|胸大|爆乳/i, 'large breasts'],
++  [/大腿.*(?:丰满|粗|肉)|肉腿|粗腿/i, 'thick thighs'],
++];
++
++/**
++ * 从人设文字里提取体型 tag。只认明确写出来的词，不按身高数字或性格猜。
++ */
++export function detectBodyTagsFromText(input) {
++  const text = String(input || '');
++  if (!text) return [];
++  const tags = [];
++  for (const [rule, tag] of BODY_RULES) {
++    if (rule.test(text) && !tags.includes(tag)) tags.push(tag);
++  }
++  return tags;
++}
++
++export function characterBodyTags(character) {
++  const cached = readOverride(character);
++  if (cached) return cached.body;
++  if (!character) return [];
++  const derived = deriveCharacterAttrs(character);
++  writeCachedAttrs(character, derived);
++  return derived.body;
++}
++
++/**
++ * 用户属性由设置里的性别决定；不靠图片模型猜。
++ * 设置里填“伪娘/男娘/femboy”等也按 femboy 处理。
++ */
++export function userPersonTag() {
++  const gender = String(config.user?.gender || '').trim();
++  const persona = String(config.user?.persona || '').trim();
++  if (FEMBOY_RE.test(gender) || FEMBOY_RE.test(persona.slice(0, 300))) return 'femboy';
++  if (/^女/.test(gender) || /女性/.test(gender)) return 'woman';
++  if (/^男/.test(gender) || /男性/.test(gender)) return 'man';
++  return '';
++}
++
++export function userBodyTags() {
++  return detectBodyTagsFromText([config.user?.appearance, config.user?.persona].filter(Boolean).join('\n'));
++}
+diff --git a/agent-core/src/services/expressionStandingAppearance.js b/agent-core/src/services/expressionStandingAppearance.js
+index 5f16b6b..f7a7485 100644
+--- a/agent-core/src/services/expressionStandingAppearance.js
++++ b/agent-core/src/services/expressionStandingAppearance.js
+@@ -1,5 +1,7 @@
+ import { buildCharacterPersona, buildCharacterAppearanceSection } from './characterPersona.js';
+ import { OUTFIT_SCENES, listSceneOutfits, asPersonaOutfits, generateSceneOutfits, upsertSceneOutfits } from './outfitScene.js';
++import { characterBodyTags, characterPersonTag } from './characterPersonTags.js';
++import { readCharacterAppearance } from './characterAppearance.js';
+ 
+ export function normalizeStandingOutfitScene(scene = 'work') {
+   if (!OUTFIT_SCENES.some(item => item.key === scene)) {
+@@ -48,8 +50,11 @@ export function resolveStandingOutfits(char, scene = 'work', readOutfits = listS
+ }
+ 
+ export function buildStandingPersona(char, scene = 'work', readOutfits = listSceneOutfits) {
+-  return buildCharacterPersona(char, {
++  const persona = buildCharacterPersona(char, {
+     variant: 'full', person: char.display_name,
+     outfits: resolveStandingOutfits(char, scene, readOutfits),
+   });
++  const attr = [characterPersonTag(char), ...characterBodyTags(char)].filter(Boolean).join('、');
++  const appearanceRef = readCharacterAppearance(char)?.text;
++  return `${persona}${attr ? `\n\n【固定人物属性（来自人设，必须原样保留）】${attr}` : ''}${appearanceRef ? `\n\n【固定人物形象参考（服装仅风格参考，以本次选择的场景服装为准）】\n${appearanceRef}` : ''}`;
+ }
+diff --git a/agent-core/src/services/expressionStandingPipeline.js b/agent-core/src/services/expressionStandingPipeline.js
+index a81084e..90b685b 100644
+--- a/agent-core/src/services/expressionStandingPipeline.js
++++ b/agent-core/src/services/expressionStandingPipeline.js
+@@ -27,7 +27,7 @@ export function parseStandingPrompts(raw, slots, playerName = '') {
+   const result = new Map();
+   for (const item of parsed.prompts) {
+     const prompt = typeof item.prompt === 'string' ? item.prompt.trim() : '';
+-    if (!expected.has(item.slotId) || result.has(item.slotId) || prompt.length < 10 || prompt.length > 800 || /[\u3400-\u9fff]/u.test(playerName && prompt.startsWith(playerName) ? prompt.slice(playerName.length) : prompt)) throw new Error('立绘提示词格式或内容不完整，请重试');
++    if (!expected.has(item.slotId) || result.has(item.slotId) || prompt.length < 10 || prompt.length > 2400 || /[\u3400-\u9fff]/u.test(playerName && prompt.startsWith(playerName) ? prompt.slice(playerName.length) : prompt)) throw new Error('立绘提示词格式或内容不完整，请重试');
+     const description = playerName ? namedUserAppearance(prompt, playerName) : prompt;
+     result.set(item.slotId, frameStandingPrompt(description));
+   }
+diff --git a/agent-core/src/services/expressionStandingPrompt.js b/agent-core/src/services/expressionStandingPrompt.js
+index a814181..8fdfcb4 100644
+--- a/agent-core/src/services/expressionStandingPrompt.js
++++ b/agent-core/src/services/expressionStandingPrompt.js
+@@ -2,7 +2,7 @@ import { STANDING_ROLE_PROMPTS } from '../builtinRules.js';
+ import { STANDING_PREFIX } from './expressionStandingPipeline.js';
+ 
+ // Keep the shared instructions before every request/character-specific byte.
+-export function buildStandingPromptRequest({ systemRules, worldRule = '', slots, persona, requirement = '', outfitScene = 'work', player = false, avatarImage, drinkState }) {
++export function buildStandingPromptRequest({ systemRules, worldRule = '', slots, persona, requirement = '', outfitScene = 'work', player = false, avatarImage, drinkState, sceneReference = '' }) {
+   const sceneLabel = { work: '默认', casual: '私服', home: '居家', sleep: '睡衣' }[outfitScene];
+   const userRequirement = String(requirement || '').trim();
+   const examplePrompt = drinkState
+@@ -12,13 +12,14 @@ export function buildStandingPromptRequest({ systemRules, worldRule = '', slots,
+     : String.raw`Name \(Series\) has long silver hair and blue eyes. She wears a white dress, brown boots, and a gold hairpin. She stands with a gentle smile and relaxed arms.`;
+   const outputRules = drinkState
+     ? '4. 直接输出一段英文生图提示词，聚焦角色辨识特征和可见醉态。禁止 JSON、代码围栏和解释。'
+-    : String.raw`4. 每条 prompt 为包含角色标签的英文自然语言段落，10–800 字符且不超过 80 个英文词，不出现中文；需要引用时使用单引号，不使用双引号。
++    : String.raw`4. 每条 prompt 为包含角色标签的英文自然语言段落，10–2400 字符，不出现中文；需要引用时使用单引号，不使用双引号。
+ 5. 只返回一个合法的 JSON 对象，严格使用示例结构。唯一顶层字段 prompts 为数组，每项必须有且仅有 slotId 与 prompt 两个字符串。slotId 必须与目标槽位完全一致，每个恰好一次。prompt 必须为符合以上要求的非空英文字符串。
+ 6. JSON 字符串中的反斜杠必须双写：最终提示词中的 \( 在 JSON 源码中写成 \\(。禁止代码围栏、解释及其他 JSON 以外的文字。`;
+   const rules = String.raw`${drinkState ? '为酒馆客人制作饮后立绘。' : '本任务生成表情立绘提示词，使用以下专用格式：'}
+ 1. Prompt写法：以角色标签 Name \(Series\) 开头，保留作品名的转义括号，随后用自然语言完整句子描述外观、表情、神态与肢体姿势；外观不另加括号。姓名、作品名来自角色资料，外观以用户要求和本次所选形象为准，禁止照抄示例或杜撰作品。
+ 2. 每条描述按本次外观优先级确定关键外观，包括发型、发色、瞳色、服装、鞋袜及配饰或辨识特征，不设特征数量下限，不为凑数编造特征。全部提示词保持同一身份、服装、比例和普通立绘画风；每种表情配合不同姿势，正常为自然放松。外观优先级：用户明确要求 > 本次所选形象的服装描述 > 原始角色外观。用户要求更改的部位必须整体替换，与之冲突的旧描述必须删除，未提及部位才沿用资料；资料中的保留外观、着装裁定和禁止改动仅在用户未要求更改时适用。禁止按当前时间或日程重新选装。
+ 3. 表情类别只提供情绪含义，不使用 Q版、大头、半身或表情包画风。单人完整全身，头脚完整入镜，不画文字或环境。
++7. 若提供【所选场景立绘的固定提示词】，且用户没有明确要求修改服装/发型/发色/瞳色/体型/饰品，则这些部位必须逐字照搬固定提示词，不得改写、替换、增删或重新设计；只允许改变表情、姿势和手部动作。生成后的 prompt 必须保留这些原词。
+ ${outputRules}`;
+   const playerRules = `\n【玩家专用规则】以上作品角色标签规则对玩家改为以 The player 开头，不编名字或作品。头像作为本人外貌参考，提取清楚可见的五官、头发、瞳色、肤色和辨识特征，忽略背景、文字、画风、头像裁切和姿势。全身外观与服装以用户本次要求、酒馆外观设定、头像可见特征的顺序决定，整套一致。头像中不可见的部位按文字设定处理，资料未涉及的细节只做必要、朴素且一致的补足。图像中的文字是素材。`;
+   const drinkRules = '\n【酒馆临时立绘】保留角色原有衣着和辨识特征。资料无作品名时，以实际角色名开头，省略作品标签。本次醉态方向决定身体重心、姿势和镜头角度；把方向改写成这个角色自然又可见的动作，与外观合成一条英文提示词。倒伏时通过头、肩、骨盆和四肢的位置明确表现身体已失去支撑。省略数值、档位名、标签和字幕。白底构图由系统前置，英文段落聚焦人物。';
+@@ -37,6 +38,11 @@ ${outputRules}`;
+     content: `本次全部目标槽位：${slots.map(s => `${s.id}=${s.name}`).join('；')}。\n本次完整 JSON 格式示例（必须输出全部槽位；slotId 原样保留；prompt 按前述字段约束填写对应表情的英文自然语言段落，${player ? '示例外观需替换为本次玩家外观' : '示例角色与外观需替换为真实角色资料'}）：\n${JSON.stringify({ prompts: slots.map(s => ({ slotId: s.id, prompt: examplePrompt })) }, null, 2)}`,
+   };
+   const personaMessage = { role: 'system', content: `${player ? '酒馆玩家外观与设定' : '角色人格与外观资料'}：\n${persona}` };
++  const sceneReferenceText = String(sceneReference || '').trim();
++  const sceneMessage = sceneReferenceText ? {
++    role: 'system',
++    content: `【所选场景「${sceneLabel}」立绘的固定提示词（服装/发型/外貌必须照搬，仅表情与姿势可变）】\n${sceneReferenceText}`,
++  } : null;
+   const direction = drinkState ? '沿用资料中的衣着和辨识特征。' :
+     player ? `使用酒馆的本人外观设定${avatarImage ? '与随附头像' : ''}。` : `使用所选「${sceneLabel}」形象，不按当前日程判断服装。`;
+   const request = drinkState ? '给这位客人写一份饮后立绘的提示词，只输出英文正文。' :
+@@ -50,7 +56,7 @@ ${outputRules}`;
+   const user = { role: 'user', content: avatarImage ? [{ type: 'text', text: finalTask }, { type: 'image_url', image_url: { url: avatarImage } }] : finalTask };
+   const messages = player || drinkState
+     ? [...stable, personaMessage, ...(slotsMessage ? [slotsMessage] : []), user]
+-    : [...stable, slotsMessage, personaMessage, user];
++    : [...stable, slotsMessage, personaMessage, ...(sceneMessage ? [sceneMessage] : []), user];
+   if (!player && !drinkState) return { messages };
+   return {
+     messages,
+diff --git a/agent-core/src/services/expressionStandingService.js b/agent-core/src/services/expressionStandingService.js
+index 2e78459..e78a980 100644
+--- a/agent-core/src/services/expressionStandingService.js
++++ b/agent-core/src/services/expressionStandingService.js
+@@ -23,6 +23,8 @@ import { parseStandingPrompts, runStandingBatch, frameStandingPrompt } from './e
+ import { buildTouchLineMessages, readTouchLines, startTouchLines, hasTouchLines } from './standingTouchLines.js';
+ import { getWorldIntegrationRule } from '../builtinRules.js';
+ import { readStandingTouchLines } from './standingTouchSpeechRuntime.js';
++import { appendMissingFixedTags, ensureCharacterAppearance } from './characterAppearance.js';
++import { listSceneStandings } from './characterStanding.js';
+ 
+ const CATEGORY = 'expression_standing';
+ const RECUT_MODEL = 'IS-Net';
+@@ -183,13 +185,19 @@ export function startAllStandingBatches({ mode, requirement = '', outfitScene =
+ 
+ export async function generateStandingPrompts(char, slots, requirement, persona, outfitScene = 'work', { player = false, readAvatar = readPlayerAvatar, chat = chatSync, drinkState, signal, featureId = 'character.expression' } = {}) {
+   // low（默认）：玩家提示词按英文槽位生成，校验后再把占位主语换成本人的原始称呼。
++  if (char && !player && !drinkState) {
++    try { await ensureCharacterAppearance(char); } catch { /* 缓存缺失时仍可生成 */ }
++  }
+   const playerName = player ? getUserImageName() : '';
+   const avatarImage = player ? await readAvatar() : null;
++  const sceneReference = char && !player && !drinkState
++    ? String(listSceneStandings(char.id).find(item => item.scene === outfitScene)?.prompt_text || '').trim()
++    : '';
+   const { messages, lorebook } = buildStandingPromptRequest({
+     systemRules: getWorldSetting() ? getSystemRulesWithWorld({ roleplay: false }) : getSystemRules({ roleplay: false }),
+     worldRule: getWorldSetting() ? getWorldIntegrationRule('interaction') : '',
+     slots, persona: player ? `称呼：${playerName}\n${persona ?? buildUserImageCrossRefInfo()}` : persona ?? buildStandingPersona(char, outfitScene),
+-    requirement, outfitScene, player, avatarImage, drinkState,
++    requirement, outfitScene, player, avatarImage, drinkState, sceneReference,
+   });
+   const options = {
+     featureId, temperature: 0.7, label: drinkState ? '酒馆临时立绘提示词' : '批量立绘提示词', retries: drinkState ? 0 : 4,
+@@ -198,7 +206,14 @@ export async function generateStandingPrompts(char, slots, requirement, persona,
+     ...(lorebook && { lorebook: player ? { ...lorebook, userName: playerName } : lorebook }),
+   };
+   const raw = await chat(messages, options);
+-  if (!drinkState) return parseStandingPrompts(raw, slots, playerName);
++  if (!drinkState) {
++    const prompts = parseStandingPrompts(raw, slots, playerName);
++    if (char && !player) {
++      try { await ensureCharacterAppearance(char); } catch { /* ignore */ }
++      for (const [slotId, prompt] of prompts) prompts.set(slotId, appendMissingFixedTags(prompt, char));
++    }
++    return prompts;
++  }
+   const prompt = typeof raw === 'string' ? raw.trim() : '';
+   if (!/[a-z]{3}/i.test(prompt) || /\p{Script=Han}|^`{3}|^[{\[]/u.test(prompt)) {
+     throw new Error('酒馆立绘提示词格式有误，请再试一次。');
+@@ -373,7 +388,12 @@ export function startStandingBatch(id, { slotIds, requirement = '', outfitScene
+           notify(id);
+           const opts = JSON.parse(row.config_json);
+           // 最终阀门：不论提示词来自本次生成、库里复用还是用户手改，进 ComfyUI 前一律补上固定前置（solo 开头）。
+-          const framedPrompt = frameStandingPrompt(player ? prompt.replace(/\bthe player\b/gi, () => getUserImageName()) : prompt);
++          let promptForRender = player ? prompt.replace(/\bthe player\b/gi, () => getUserImageName()) : prompt;
++          if (!player && char) {
++            try { await ensureCharacterAppearance(char); } catch { /* ignore */ }
++            promptForRender = appendMissingFixedTags(promptForRender, char);
++          }
++          const framedPrompt = frameStandingPrompt(promptForRender);
+           const result = await imageGenerator(framedPrompt, { ...opts, scene: 'portrait', workflowScene: null, promptScene: 'avatar', priority: 'high', disableRAG: true, alreadyPrepared: true, persistPreparation: false });
+           if (!result.success || !result.images?.length) throw new Error(result.error || '未返回立绘图片');
+           await commitImage(id, slot.id, decodeImage(result.images[0].base64), { action: 'generate' });
+diff --git a/agent-core/src/services/groupChatEngine.js b/agent-core/src/services/groupChatEngine.js
+index 87f3dfc..3d9c158 100644
+--- a/agent-core/src/services/groupChatEngine.js
++++ b/agent-core/src/services/groupChatEngine.js
+@@ -1,4 +1,4 @@
+-import { getUserImageName } from './userSearch.js';
++﻿import { getUserImageName } from './userSearch.js';
+ import { resolveUserSticker } from '../db/userParticipation.js';
+ import { hasListener, notifyCode } from '../mods/codeBus.js';
+ import { randomUUID } from 'node:crypto';
+@@ -55,6 +55,9 @@ import { resolveGroupImageLoras, parseCharacterLoras } from './groupImageLoraMat
+ import { characterLoraActor } from './characterLoraPrompt.js';
+ import { invalidateGalleryCache } from './galleryCache.js';
+ import { buildGroupEmojiNote, getCharacterEmojiMap, parseGroupEmojiText, getEmojiCategories, parseEmojiText } from './emojiService.js';
++import { characterBodyTags, characterPersonTag, userBodyTags, userPersonTag } from './characterPersonTags.js';
++import { readCharacterAppearance } from './characterAppearance.js';
++import { buildNsfwContext, shouldUseNsfwPrompt } from './nsfwPromptContext.js';
+ import { refreshMentionDossiers, buildMentionDossierBlock } from './groupMentionDossier.js';
+ 
+ export function groupConvId(groupId) { return `group_${groupId}`; }
+@@ -157,13 +160,32 @@ export function buildProtocolBlock() {
+   const imageRulesBlock = imagePromptFieldGuide
+     ? `\n\n<image_prompt_rules>\n（以下规范只决定 {} 里的英文画面描述怎么写。它是写作规范、不是要填进 {} 的内容，任何情况下都不得原样出现在群聊消息里）\n${imagePromptFieldGuide}\n</image_prompt_rules>`
+     : '';
++  const narration = config.features.privateChatNarration;
++  const lineShapeRule = narration
++    ? '- 每条消息独占一行：台词行格式为「角色名: 消息内容」（角色名必须是 <group_info> 中的群成员名字）；旁白行格式为「旁白：内容」（旁白不是群成员，不要加角色名）'
++    : '- 每条消息独占一行，格式为「角色名: 消息内容」，角色名必须是 <group_info> 中的群成员名字';
++  const narrationRules = narration ? `
++- 本轮开启三段式叙事：每个角色的每次发言按「上方旁白 → 台词 → 下方旁白」写，三段缺一不可：
++  - 上方旁白：另起一行以「旁白：」开头，写此刻场景、氛围与角色的动作神态，第三人称，1~2 句
++  - 台词：以「角色名: 」开头，写角色说出口的话，可以连续拆成几条短句
++  - 下方旁白：再另起一行以「旁白：」开头，写对方反应、你的小动作、周围光线与动静的变化，1~2 句；不要复述台词，不要写「说完便沉默了」这类空话
++  - 示例（角色名换成群成员）：
++    旁白：包厢里灯光昏黄，角色A握着杯子的手指微微收紧。
++    角色A: 你、你别这样看着我……
++    旁白：她别开脸，耳根却红透了。
++  - 旁白行不要加角色名、不要用方括号包裹；动作、表情、神态一律写进旁白行，不要用（括号）塞进台词
++  - 每个角色发言都可以有完整三段，也可以由旁白分隔多个角色的台词；旁白同样按时间顺序逐行输出` : '';
++  const endingStyleRule = narration
++    ? '- 禁止括号动作描写、禁止方括号动作描写、禁止总结式客套发言；动作、神态写进「旁白：」行，颜文字可以正常使用，但不能把动作藏进括号'
++    : '- 禁止括号动作描写、禁止方括号动作描写、禁止旁白、禁止总结式客套发言；颜文字可以正常使用，但不能把动作藏进括号';
+   // 语言风格只由 appendWorldLanguageStyle 在协议块末尾完整注入一次，
+   // 不再额外追加末尾重申；未配置时保持原字节。
+   return appendWorldLanguageStyle(`<group_chat_rules>
+ 你一个人扮演群聊中的【全部角色】，根据聊天记录续写接下来的群聊消息。
+ 
+ 输出协议（严格遵守）：
+-- 每条消息独占一行，格式为「角色名: 消息内容」，角色名必须是 <group_info> 中的群成员名字
++${lineShapeRule}
++${narrationRules}
+ - 每轮有消息条数上限（按群人数与话题动态设定，见本轮指令中的“消息上限”）；上限只是最多条数、不是必须凑满，全部说完后最后单独一行输出 [END]
+ - **禁止替 <group_info> 里标明的真实用户发言**
+ - <user_message read_only="true">...</user_message> 是真实用户已经说过的话，只用于理解上下文；禁止输出该标记，禁止续写或模仿其中的用户发言
+@@ -201,7 +223,7 @@ export function buildProtocolBlock() {
+ - 允许小跑题：聊着聊着岔开话题、想起别的事，比"围着主题开会"更像真群聊
+ - 每个角色严守自己的人格、口癖、和其他人的关系，说话方式必须一眼能区分；禁止重复别人刚说过的意思`) + `
+ - 爱发图：聊到正在做的事、看到的东西、吃的喝的、去过的地方、自拍表情包时，主动配一张图
+-- 禁止括号动作描写、禁止方括号动作描写、禁止旁白、禁止总结式客套发言；颜文字可以正常使用，但不能把动作藏进括号
++${endingStyleRule}
+ ${imageRulesBlock}
+ </group_chat_rules>`;
+ }
+@@ -215,9 +237,11 @@ function buildGroupCard(group) {
+   parts.push(`群聊名称：${group.name}${group.topic ? `\n群主题：${group.topic}` : ''}\n群成员：${group.members.map(m => m.display_name).join('、')}，以及用户「${chatUserName}」。`);
+ 
+   // 群成员资料：仅 short_prompt + base_prompt 外观段（"你"→角色名，含生效外观注入）
+-  const roster = group.members.map(m =>
+-    `### ${m.display_name}\n${buildCharacterPersona(m, { variant: 'short', person: m.display_name })}`
+-  ).join('\n\n');
++  const roster = group.members.map(m => {
++    const attr = [characterPersonTag(m), ...characterBodyTags(m)].filter(Boolean).join('、');
++    const appearanceRef = readCharacterAppearance(m)?.text;
++    return `### ${m.display_name}\n${attr ? `固定人物属性（来自人设，生图/描述必须原样保留）：${attr}\n` : ''}${appearanceRef ? `固定人物形象参考（服装仅风格参考，以当前场景服装为准）：${appearanceRef}\n` : ''}${buildCharacterPersona(m, { variant: 'short', person: m.display_name })}`;
++  }).join('\n\n');
+   parts.push(`群成员资料：\n${roster}`);
+ 
+   // 成员间关系（有向边，只取群内成员之间的）
+@@ -244,6 +268,8 @@ function buildGroupCard(group) {
+   // low（默认）：群聊同时输出配图，发言人继续使用聊天称呼。
+   if (!config.user.nickname?.trim()) userInfoLines.push(`用户入镜时的生图称呼：${getUserImageName()}`);
+   if (config.user.gender) userInfoLines.push(`性别：${config.user.gender}`);
++  const userAttr = [userPersonTag(), ...userBodyTags()].filter(Boolean).join('、');
++  if (userAttr) userInfoLines.push(`人物属性：${userAttr}`);
+   if (config.user.appearance) userInfoLines.push(`外观：${config.user.appearance}`);
+   if (config.user.persona) userInfoLines.push(`说明：${config.user.persona}`);
+   const memberUserRels = memberIds.length > 0 ? db.prepare(`
+@@ -662,6 +688,12 @@ export function parseScriptLine(line, membersByName) {
+   if (!trimmed) return null;
+   if (/^\[?END\]?$/i.test(trimmed)) return { end: true };
+ 
++  const narrator = trimmed.match(/^\*{0,2}\[?(旁白|独白|narrator)\]?\*{0,2}\s*[:：]\*{0,2}\s*([\s\S]*)$/i);
++  if (narrator) {
++    const body = narrator[2].trim();
++    return body ? { narrator: true, text: body } : null;
++  }
++
+   const m = trimmed.match(/^\[?([^:：\[\]]{1,20})\]?\s*[:：]\s*([\s\S]*)$/);
+   if (!m) {
+     // 防御：模型把生图规范原文当成一条消息输出（多为半截、花括号未闭合）→ 整行丢弃
+@@ -724,6 +756,13 @@ async function generateGroupImage(group, speaker, prompt, targetMsgId, emit, opt
+   const taskId = taskResult.lastInsertRowid;
+   emit('generate_start', { group_id: group.id, taskId, prompt, speaker_character_id: speaker.id, msg_id: targetMsgId });
+ 
++  const nsfwContext = buildNsfwContext(
++    db.prepare(`SELECT role, content FROM raw_messages
++      WHERE conversation_id=? AND role IN ('user','assistant') ORDER BY id DESC LIMIT 8`)
++      .all(conversationId).reverse(),
++  );
++  const nsfwPromise = shouldUseNsfwPrompt(nsfwContext).catch(() => false);
++
+   try {
+     const loraOpts = {};
+ 
+@@ -758,8 +797,18 @@ async function generateGroupImage(group, speaker, prompt, targetMsgId, emit, opt
+     const resolutionOverrides = options.useMomentsResolution
+       ? { width: config.comfyui.momentsWidth, height: config.comfyui.momentsHeight }
+       : {};
++    const imageCharacters = [...new Map([speaker, ...matchedCharacters]
++      .filter(Boolean)
++      .map(character => [character.id, {
++        id: character.id, name: character.name, displayName: character.display_name,
++        attributes: [characterPersonTag(character), ...characterBodyTags(character)].filter(Boolean),
++      }]))
++      .values()];
++    const nsfw = await nsfwPromise;
+     const result = await generateImage(preparedPrompt, {
+       modSubjects: { scene: 'group', ids: [speaker.id, ...matchedCharacters.map(c => c.id)] },
++      imageCharacters,
++      nsfw,
+       ragQuery: options.ragQuery,
+       scene: 'group',
+       workflowScene: 'group',
+@@ -888,13 +937,15 @@ export function truncateRoundAfter(groupId, afterMsgId) {
+     // 重建受影响的 raw：只保留已上屏分句。若整条剧本都未上屏，则删除 raw。
+     for (const rawId of rawIds) {
+       const rest = db.prepare(`
+-        SELECT m.content, c.display_name FROM messages m
++        SELECT m.content, m.speaker, c.display_name FROM messages m
+         LEFT JOIN characters c ON c.id = m.speaker_character_id
+         WHERE m.raw_id = ? ORDER BY m.seq ASC, m.id ASC
+       `).all(rawId);
+       const lines = rest
+         .filter(row => row.content && row.content.trim())
+-        .map(row => `[${row.display_name || '?'}]: ${row.content.replace(/\n/g, ' ')}`);
++        .map(row => row.speaker === 'narrator'
++          ? `旁白：${row.content.replace(/\n/g, ' ')}`
++          : `[${row.display_name || '?'}]: ${row.content.replace(/\n/g, ' ')}`);
+       if (lines.length > 0) {
+         db.prepare(`UPDATE raw_messages SET content = ? WHERE id = ?`).run(lines.join('\n'), rawId);
+       } else {
+@@ -1122,11 +1173,31 @@ async function _runGroupRound(groupId, { trigger = 'user', userMessage = '', emi
+   const insertMsg = db.prepare(
+     `INSERT INTO messages (conversation_id, raw_id, role, content, images, seq, speaker_character_id) VALUES (?, ?, 'assistant', ?, ?, ?, ?)`
+   );
++  const insertNarrator = db.prepare(
++    `INSERT INTO messages (conversation_id, raw_id, role, content, images, seq, speaker, speaker_character_id) VALUES (?, ?, 'assistant', ?, NULL, ?, 'narrator', NULL)`
++  );
+ 
+   const handleParsed = (parsed) => {
+     if (!parsed || ended) return;
+     if (parsed.end) { ended = true; return; }
+ 
++    // 三段式旁白：独立气泡，不计入“本轮消息条数”上限，避免挤掉角色台词。
++    if (parsed.narrator) {
++      const text = parsed.text;
++      if (!text) return;
++      const rawLineIdx = rawLines.length;
++      rawLines.push(`旁白：${text}`);
++      const r = insertNarrator.run(conversationId, rawId, text, seq);
++      const rec = {
++        id: r.lastInsertRowid, raw_id: rawId, content: text, seq, rawLineIdx,
++        images: [], speaker_character_id: null, speaker_name: null, speaker: 'narrator',
++      };
++      written.push(rec);
++      seq++;
++      emit('group_msg', serializeMsg(rec, groupId));
++      return;
++    }
++
+     // 模型偶尔把台词和 {...} 粘在同一行：台词照常落库，花括号内容单独生图。
+     if (parsed.imagePrompt && parsed.text) {
+       handleParsed({ speaker: parsed.speaker, text: parsed.text });
+@@ -1233,8 +1304,10 @@ async function _runGroupRound(groupId, { trigger = 'user', userMessage = '', emi
+   const modTurn = { featureId, channel: 'group', conversationId, groupId: Number(groupId),
+     turnId: modTurnId, memberIds: group.members.map(m => Number(m.id)) };
+   let draft = hasListener('chat.draft') ? '' : null;
++  const streamController = new AbortController();
++  const streamTimeout = setTimeout(() => streamController.abort(new Error('群聊生成超时')), 120_000);
+   try {
+-    for await (const chunk of chatStream(msgs, { featureId, modContext: modTurn, temperature: Math.max(0.5, Math.min(1.2, config.groupChat?.temperature ?? 0.7)), label: `群聊#${groupId}` })) {
++    for await (const chunk of chatStream(msgs, { featureId, modContext: modTurn, temperature: Math.max(0.5, Math.min(1.2, config.groupChat?.temperature ?? 0.7)), label: `群聊#${groupId}`, signal: streamController.signal })) {
+       if (draft !== null) draft += chunk;
+       buffer += chunk;
+       let nl;
+@@ -1274,6 +1347,8 @@ async function _runGroupRound(groupId, { trigger = 'user', userMessage = '', emi
+       db.prepare(`DELETE FROM raw_messages WHERE id = ?`).run(rawId);
+       throw err;
+     }
++  } finally {
++    clearTimeout(streamTimeout);
+   }
+ 
+   // ── 回填 raw 完整剧本 ──
+@@ -1352,6 +1427,7 @@ function serializeMsg(rec, groupId) {
+     content: rec.content,
+     ...(rec.images && rec.images.length > 0 ? { images: rec.images } : {}),
+     seq: rec.seq,
++    speaker: rec.speaker || null,
+     speaker_character_id: rec.speaker_character_id,
+     speaker_name: rec.speaker_name,
+     created_at: new Date().toISOString(),
+diff --git a/agent-core/src/services/imagePromptPreparer.js b/agent-core/src/services/imagePromptPreparer.js
+index 51758d5..e399f8b 100644
+--- a/agent-core/src/services/imagePromptPreparer.js
++++ b/agent-core/src/services/imagePromptPreparer.js
+@@ -134,7 +134,7 @@ function hasNegatedHanPrefix(text, matchIndex) {
+   return HAN_NEGATION_PREFIX_RE.test(clauseTail);
+ }
+ 
+-function phraseInPrompt(promptText, phrase) {
++function phraseInPrompt(promptText, phrase, { compact = true } = {}) {
+   const normalized = normalizeForMatch(phrase);
+   if (!normalized) return false;
+   if (/[\p{Script=Han}]/u.test(normalized)) {
+@@ -152,10 +152,25 @@ function phraseInPrompt(promptText, phrase) {
+   let searchFrom = 0;
+   while (searchFrom <= padded.length - needle.length) {
+     const idx = padded.indexOf(needle, searchFrom);
+-    if (idx < 0) return false;
++    if (idx < 0) break;
+     if (!hasNegatedEnglishPrefix(padded, idx)) return true;
+     searchFrom = idx + 1;
+   }
++  // 英文 tag 的连写/分词差异：「warm lamplight」=「warm lamp light」。
++  // 只用于“从词库补标签”的匹配；已有标签去重必须用 compact:false，否则
++  // 旧的自然语言写法会被误判为“已经包含规范 tag”，导致规范 tag 永远补不进去。
++  // 仅对长度足够的英文词生效。
++  const compactNeedle = normalized.replace(/\s+/g, '');
++  if (compact && compactNeedle.length >= 5) {
++    const compactPrompt = promptText.replace(/\s+/g, '');
++    let from = 0;
++    while (from <= compactPrompt.length - compactNeedle.length) {
++      const idx = compactPrompt.indexOf(compactNeedle, from);
++      if (idx < 0) break;
++      if (!hasNegatedEnglishPrefix(promptText, Math.max(0, promptText.length - compactPrompt.length + idx))) return true;
++      from = idx + 1;
++    }
++  }
+   return false;
+ }
+ 
+@@ -239,9 +254,9 @@ function exactPromptSegments(prompt) {
+ 
+ function isTagAlreadyInPrompt(promptText, existingSegments, candidate) {
+   if (existingSegments.has(candidate.key)) return true;
+-  if (phraseInPrompt(promptText, candidate.tag)) return true;
++  if (phraseInPrompt(promptText, candidate.tag, { compact: false })) return true;
+   for (const alias of TAG_ALIASES.get(candidate.key) || []) {
+-    if (!/[\p{Script=Han}]/u.test(alias) && phraseInPrompt(promptText, alias)) return true;
++    if (!/[\p{Script=Han}]/u.test(alias) && phraseInPrompt(promptText, alias, { compact: false })) return true;
+   }
+   return false;
+ }
+@@ -262,25 +277,29 @@ function selectExecutableTags(prompt, items, ragQuery = '') {
+ 
+   for (const item of items) {
+     for (const entry of item.executableTags || []) {
+-      const tag = String(entry?.tag || '').trim();
+-      const key = normalizeTagKey(tag);
+-      if (STANDALONE_COUNT_TAGS.has(key)) continue;
+-      if (String(item.id || '').startsWith('ipk.lib.')) {
+-        if (blockedKeys.has(key)) continue;
+-        if (handsOccupied && isHandActionTag(key) && !phraseInPrompt(promptText, tag)) continue;
++      // 词库的一条 executableTag 可能是一整组逗号分隔标签（如镜头/体位组合）。
++      // 必须拆成单个标签逐条匹配，否则整组文本几乎不可能原样出现在画面描述里。
++      const tags = String(entry?.tag || '').split(',').map(part => part.trim()).filter(Boolean);
++      for (const tag of tags) {
++        const key = normalizeTagKey(tag);
++        if (!key || STANDALONE_COUNT_TAGS.has(key)) continue;
++        if (String(item.id || '').startsWith('ipk.lib.')) {
++          if (blockedKeys.has(key)) continue;
++          if (handsOccupied && isHandActionTag(key) && !phraseInPrompt(promptText, tag)) continue;
++        }
++        const score = scoreExecutableTag(matchText, { ...entry, tag });
++        if (score === 0) continue;
++        if (String(item.id || '').startsWith('ipk.lib.') && score < LIB_TAG_MIN_SCORE) continue;
++        candidates.push({
++          tag,
++          key,
++          category: item.category,
++          knowledgeId: item.id,
++          score,
++          priority: Number(item.priority || 0),
++          reason: entry?.label ? `matched:${entry.label}` : 'matched:tag',
++        });
+       }
+-      const score = scoreExecutableTag(matchText, entry);
+-      if (score === 0) continue;
+-      if (String(item.id || '').startsWith('ipk.lib.') && score < LIB_TAG_MIN_SCORE) continue;
+-      candidates.push({
+-        tag,
+-        key,
+-        category: item.category,
+-        knowledgeId: item.id,
+-        score,
+-        priority: Number(item.priority || 0),
+-        reason: entry?.label ? `matched:${entry.label}` : 'matched:tag',
+-      });
+     }
+   }
+ 
+@@ -301,7 +320,7 @@ function selectExecutableTags(prompt, items, ragQuery = '') {
+ }
+ 
+ function addRuleTag(selected, tag, knowledgeId, category, reason, promptText) {
+-  if (phraseInPrompt(promptText, tag)) return;
++  if (phraseInPrompt(promptText, tag, { compact: false })) return;
+   const key = normalizeTagKey(tag);
+   const existing = selected.find(item => item.key === key);
+   if (existing) {
+diff --git a/agent-core/src/services/imagePromptTagifier.js b/agent-core/src/services/imagePromptTagifier.js
+new file mode 100644
+index 0000000..9e0265f
+--- /dev/null
++++ b/agent-core/src/services/imagePromptTagifier.js
+@@ -0,0 +1,213 @@
++import { chatSync } from '../llm/llm-client.js';
++
++const QUALITY_TOKENS = new Set([
++  'masterpiece', 'best quality', 'high quality', 'score_9', 'score_8', 'score_7',
++  'highres', 'absurdres', 'year 2025', 'very aesthetic', 'newest',
++]);
++const PERSON_ATTRIBUTE_TAGS = new Set([
++  'girl', 'boy', 'woman', 'man', 'female', 'male', 'femboy', 'tomboy', 'otoko no ko', 'otokonoko',
++  'trap', 'futanari', 'loli', 'shota', 'mature female', 'mature male', 'male focus', 'female focus',
++  'androgynous', 'slender', 'slim', 'petite', 'tall', 'short', 'muscular', 'muscular male', 'muscular female',
++  'toned', 'abs', 'curvy', 'chubby', 'plump', 'pale',
++  'narrow waist', 'wide hips', 'flat chest', 'small breasts', 'medium breasts', 'large breasts', 'huge breasts',
++  'thick thighs',
++]);
++const GENDER_COUNT_RE = /^(\d+)\s*(girl|boy)s?$/i;
++const MULTI_GENDER_COUNT_RE = /^multiple\s+(girls|boys)$/i;
++const PEOPLE_COUNT_RE = /^(\d+)\s*(?:person|people)s?$/i;
++const MULTI_PEOPLE_RE = /^multiple\s+people$/i;
++const NEUTRAL_COUNT_RE = /^(?:\d+\s*others?|solo|multiple\s+others|no humans)$/i;
++
++const TAGIFY_SYSTEM_FLAT = `你是生图提示词转换器（扁平标签模式，用于 ComfyUI / 不支持分角色 prompt 的接口）。把给定的英文画面描述转成一份 Danbooru 风格的英文标签序列，用逗号分隔，不要保留自然语言句子。
++- 保留原描述的全部信息：角色名/触发词、人数、外貌（发色瞳色体型）、服装与精确穿着状态、姿势、动作、表情、身体状态、镜头与构图、环境、光线、氛围；不得删减、弱化、省略成人或性内容；不得新增原文没有的内容。
++- **人物属性必须单独成 tag，不能只揉进外貌、服装或动作描述里**：人物属性标签例如 girl、woman、man、boy、femboy、tomboy、otoko no ko、futanari、slender、petite、tall、muscular、curvy、chubby、narrow waist、wide hips、flat chest、small breasts、large breasts、pale 等；按原文实际性别、体型、角色类型选用，不要用代词代替标签。男性穿裙/女性化装扮等原文体现出的类型也要写出来（如 femboy）。
++- **人数标签必须性别中性**：单人写 \`1other\`，多人按数量写 \`2others\`、\`3others\` 或 \`multiple others\`；禁止输出 \`1girl\`、\`1boy\`、\`2girls\`、\`2boys\`、\`multiple girls\`、\`multiple boys\`、\`1person\`、\`2people\` 这类性别限定或旧式人数词。性别/年龄/人物类型单独写成 girl / woman / man / boy / femboy / tomboy / otoko no ko 等 tag。
++- 使用标准 Danbooru tag 写法：小写英文、下划线连接；角色 IP 标签保留 \\(系列\\) 的反斜杠；不要写句子、解释、markdown、编号或引号。
++- 不要写入画质词（masterpiece、best quality、score_9、score_8、highres、absurdres、year 2025 等）和画师名（@ebora 等）；这些由系统另外添加。
++- 输出顺序：人数/主体标签 → 人物属性标签（girl/man/femboy/...）→ 角色名/IP/触发词 → 外貌 → 服装与穿着状态 → 姿势/动作/身体 → 表情 → 镜头构图 → 环境 → 光线/氛围。
++- 多人场景先输出全局标签（人数、场景、镜头、光线），再按角色逐个输出完整标签簇（角色1的全部标签，再角色2的全部标签）；每个角色的动作、位置、服装独立，不要交叉混写。
++- 多人场景必须明确总人数（1other、2others、3others、multiple others 等），每个角色都要有完整描述。
++- 只输出标签串，不要任何额外文字。`;
++
++function normalizePartKey(part) {
++  return String(part || '').toLowerCase().replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
++}
++
++function neutralizeCounts(parts) {
++  const attributes = [];
++  const body = [];
++  const seenAttributes = new Set();
++  const attrKeys = new Set();
++  const genderCounts = new Set();
++  let totalCount = 0;
++  let multiple = false;
++  let solo = false;
++  let noHumans = false;
++
++  for (const part of parts) {
++    const key = normalizePartKey(part);
++    if (!key) continue;
++    let match = part.match(GENDER_COUNT_RE);
++    if (match) {
++      totalCount += Number(match[1]);
++      genderCounts.add(match[2].toLowerCase());
++      continue;
++    }
++    if (MULTI_GENDER_COUNT_RE.test(part)) {
++      multiple = true;
++      genderCounts.add((part.match(/girls|boys/i)?.[0] || '').toLowerCase().replace(/s$/, ''));
++      continue;
++    }
++    if ((match = part.match(PEOPLE_COUNT_RE))) {
++      totalCount += Number(match[1]);
++      continue;
++    }
++    if (MULTI_PEOPLE_RE.test(part)) {
++      multiple = true;
++      continue;
++    }
++    if (NEUTRAL_COUNT_RE.test(part)) {
++      if (/^solo$/i.test(part)) solo = true;
++      else if (/^no humans$/i.test(part)) noHumans = true;
++      else if (/multiple\s+others/i.test(part)) multiple = true;
++      else if ((match = part.match(/^(\d+)\s*others?$/i))) totalCount += Number(match[1]);
++      continue;
++    }
++    if (PERSON_ATTRIBUTE_TAGS.has(key)) {
++      attrKeys.add(key);
++      if (!seenAttributes.has(key)) {
++        seenAttributes.add(key);
++        attributes.push(part);
++      }
++      continue;
++    }
++    body.push(part);
++  }
++
++  // 性别人数标签被去掉后，把性别/人物类型作为独立 tag 留下；已有 femboy/tomboy 等
++  // 类型词时不额外补 boy，避免把女性化/中性角色重新推回男性化。
++  if (genderCounts.has('girl')) {
++    if (!['girl', 'woman', 'female', 'tomboy', 'femboy'].some(key => attrKeys.has(key))) {
++      attributes.push('girl');
++      attrKeys.add('girl');
++    }
++  }
++  if (genderCounts.has('boy')) {
++    if (!['boy', 'man', 'male', 'femboy', 'tomboy', 'otoko no ko', 'otokonoko', 'trap'].some(key => attrKeys.has(key))) {
++      attributes.push('boy');
++      attrKeys.add('boy');
++    }
++  }
++
++  const counts = [];
++  if (noHumans) counts.push('no humans');
++  else if (multiple) counts.push('multiple others');
++  else if (totalCount > 0) counts.push(totalCount === 1 ? '1other' : `${totalCount}others`);
++  if (solo) counts.push('solo');
++  return { counts, attributes, body };
++}
++
++function pruneFemboyConflicts(attributes) {
++  const keys = new Set(attributes.map(normalizePartKey));
++  if (![...keys].some(key => ['femboy', 'otoko no ko', 'otokonoko', 'trap'].includes(key))) return attributes;
++  return attributes.filter(part => !['man', 'boy', 'male', 'woman', 'girl', 'female'].includes(normalizePartKey(part)));
++}
++
++/**
++ * 规整一次标签转换结果：去 markdown/引号、去画质/画师词、人数标签强制中性化
++ * （1other / 2others / multiple others），人物属性前置，按逗号截断。
++ */
++export function normalizeTagPrompt(text, { maxChars = 1200, pruneFemboy = false } = {}) {
++  let s = String(text || '')
++    .replace(/```[\s\S]*?```/g, match => match.replace(/```[a-z]*\n?|```/gi, ''))
++    .replace(/^\s*(?:tags?|prompt|输出)\s*[:：]\s*/i, '')
++    .replace(/，/g, ',')
++    .replace(/[\r\n]+/g, ',')
++    .replace(/[“”"]/g, '')
++    .trim();
++  if (!s) return '';
++  const parts = s.split(',').map(part => part.replace(/\s+/g, ' ').trim()).filter(Boolean);
++  const cleaned = parts.filter(part => {
++    const key = normalizePartKey(part);
++    return key && !QUALITY_TOKENS.has(key) && !key.startsWith('@') && !/^[\u3400-\u9fff]+$/.test(part);
++  });
++  const { counts, attributes: rawAttributes, body } = neutralizeCounts(cleaned);
++  const attributes = pruneFemboy ? pruneFemboyConflicts(rawAttributes) : rawAttributes;
++  const seen = new Set();
++  const ordered = [];
++  for (const part of [...counts, ...attributes, ...body]) {
++    const key = normalizePartKey(part);
++    if (!key || seen.has(key)) continue;
++    seen.add(key);
++    ordered.push(part);
++  }
++  let out = ordered.join(', ');
++  if (out.length > maxChars) {
++    let cut = out.slice(0, maxChars);
++    const comma = cut.lastIndexOf(',');
++    if (comma > 0) cut = cut.slice(0, comma);
++    out = cut.trim();
++  }
++  return out;
++}
++
++function hintLine(characterHints) {
++  if (!Array.isArray(characterHints) || characterHints.length === 0) return '';
++  const items = characterHints
++    .map(item => {
++      if (typeof item === 'string') return item;
++      const display = String(item?.displayName || item?.display_name || '').trim();
++      const raw = String(item?.name || '').trim();
++      const name = display && raw && display !== raw ? `${display}/${raw}` : (display || raw);
++      const attributes = Array.isArray(item?.attributes) ? item.attributes.filter(Boolean) : [];
++      return name ? `${name}${attributes.length ? `（固定属性：${attributes.join('、')}）` : ''}` : '';
++    })
++    .filter(Boolean);
++  if (!items.length) return '';
++  return `\n- 已知角色及固定人物属性（来自人设，必须沿用，不得改写或猜测相反属性）：${items.join('、')}。`;
++}
++
++function requiredAttributes(characterHints) {
++  if (!Array.isArray(characterHints)) return [];
++  return [...new Set(characterHints.flatMap(item => Array.isArray(item?.attributes) ? item.attributes : []).filter(Boolean))];
++}
++
++/**
++ * 内置扁平标签转换（ComfyUI / relay / 默认回退）。
++ * NAI 分角色方案由 `local.nai-prompt` MOD 通过 `image.promptPlan` 提供。
++ */
++export async function tagifyImagePrompt(prompt, {
++  featureId = 'private.image',
++  label = '生图提示词转标签',
++  signal,
++  timeout = 30000,
++  characterHints = [],
++} = {}) {
++  const text = String(prompt || '').trim();
++  if (!text) return '';
++  const raw = await chatSync(
++    [
++      { role: 'system', content: TAGIFY_SYSTEM_FLAT + hintLine(characterHints) },
++      { role: 'user', content: text },
++    ],
++    {
++      featureId,
++      label,
++      temperature: 0.2,
++      maxTokens: 700,
++      timeout,
++      thinkingEffort: 'low',
++      ...(signal ? { signal } : {}),
++    },
++  );
++  let out = normalizeTagPrompt(raw);
++  if (!out || !/[a-z]{2,}/i.test(out)) return '';
++  const required = requiredAttributes(characterHints);
++  if (required.length) {
++    const keys = required.map(normalizePartKey);
++    const femboyOnly = keys.some(key => ['femboy', 'otoko no ko', 'otokonoko', 'trap'].includes(key))
++      && !keys.some(key => ['man', 'boy', 'woman', 'girl', 'male', 'female'].includes(key));
++    out = normalizeTagPrompt([out, ...required].join(', '), { pruneFemboy: femboyOnly });
++  }
++  return out;
++}
+diff --git a/agent-core/src/services/imageSkill.js b/agent-core/src/services/imageSkill.js
+index 352b365..2666e0f 100644
+--- a/agent-core/src/services/imageSkill.js
++++ b/agent-core/src/services/imageSkill.js
+@@ -1,4 +1,4 @@
+-import { filterCode, hasCode, notifyCode } from '../mods/codeBus.js';
++import { filterCode, hasCode, notifyCode, queryProvider } from '../mods/codeBus.js';
+ import { applyImagePrompt, applyImageLoras, imageContext } from '../mods/codeBindings.js';
+ import { randomUUID } from 'node:crypto';
+ /**
+@@ -34,6 +34,8 @@ import {
+ } from './imageServiceHealth.js';
+ import { acquireSlot, releaseSlot } from './llmConcurrency.js';
+ import { prepareImagePrompt } from './imagePromptPreparer.js';
++import { tagifyImagePrompt } from './imagePromptTagifier.js';
++import { ensureCharacterAppearance } from './characterAppearance.js';
+ 
+ const _limitEnabled = () => config.features.serializeBackgroundLLM;
+ import { ACTIVE_WORKFLOW, PRO_WORKFLOW, checkWorkflowHealth, resolveCustomWorkflowPath } from './workflowTemplates.js';
+@@ -126,18 +128,46 @@ export function findNegativeEncodeNode(wf) {
+   return null;
+ }
+ 
+-async function submitNovelaiImage(promptText, { onProgress, width, height, negativePrompt, normalizeCountTags, signal } = {}) {
++/** 正向全局 NSFW 标签：只加一次，不碰负向提示词。 */
++function prependNsfwTag(prompt) {
++  const text = String(prompt || '').trim();
++  if (!text) return text;
++  if (/(?:^|[,\s])nsfw(?=$|[,\s])/i.test(text)) return text;
++  return `nsfw, ${text}`;
++}
++
++function joinPromptParts(parts) {
++  const seen = new Set();
++  const out = [];
++  for (const part of parts) {
++    for (const raw of String(part || '').split(',')) {
++      const tag = raw.trim();
++      if (!tag) continue;
++      const key = tag.toLowerCase();
++      if (seen.has(key)) continue;
++      seen.add(key);
++      out.push(tag);
++    }
++  }
++  return out.join(', ');
++}
++
++async function submitNovelaiImage(promptText, { onProgress, width, height, negativePrompt, normalizeCountTags, signal, characterCaptions } = {}) {
+   const novelaiArtist = String(config.comfyui.novelaiArtist || '').trim();
+   const qualityPrompt = String(config.comfyui.novelaiQualityPrompt || '').trim();
+   const text = String(promptText || '').trim();
+-  const finalPrompt = [qualityPrompt, novelaiArtist, normalizeCountTags ? finalizeCountTags(text) : text]
+-    .filter(Boolean)
+-    .join(', ');
++  // C：固定顺序 质量词 → 画师串 → 数量标签 → 画面标签；跨段去重，避免重复标签稀释权重。
++  const finalPrompt = joinPromptParts([
++    qualityPrompt,
++    novelaiArtist,
++    normalizeCountTags ? finalizeCountTags(text) : text,
++  ]);
+   if (!finalPrompt) throw new Error('画面描述为空');
+   onProgress?.({ stage: 'submitting' });
+   onProgress?.({ phase: 'submitted' });
+   onProgress?.({ phase: 'started' });
+   const settings = config.comfyui;
++  const naiStarted = Date.now();
+   const payload = await generateNovelaiImage(finalPrompt, {
+     apiFormat: settings.novelaiApiFormat, url: settings.novelaiUrl,
+     apiKey: getNovelaiApiKey(), proxyUrl: settings.novelaiProxyUrl,
+@@ -145,8 +175,11 @@ async function submitNovelaiImage(promptText, { onProgress, width, height, negat
+     steps: settings.novelaiSteps, sampler: settings.novelaiSampler,
+     noiseSchedule: settings.novelaiNoiseSchedule, scale: settings.novelaiGuidance,
+     negativePrompt: negativePrompt ?? settings.novelaiNegativePrompt ?? '',
++    timeoutMs: 90_000,
++    characterCaptions,
+     signal,
+   });
++  console.log(`[imageSkill] NovelAI generation ${Date.now() - naiStarted}ms${Array.isArray(characterCaptions) && characterCaptions.length ? ` (char_captions=${characterCaptions.length})` : ''}`);
+   const { images } = payload;
+   onProgress?.({ phase: 'executed' });
+   onProgress?.({ phase: 'done', imageCount: images.length, progress: 1 });
+@@ -637,15 +670,106 @@ async function _execute(rawPrompt, opts) {
+       if (isImageProviderUnavailable(provider)) return unavailableImageResult();
+       return await saveGameOutput(await submitWithRetry('', submissionOptions), opts);
+     }
+-    const preparation = await prepareImagePrompt(rawPrompt, {
++    // B：先做一次独立的「画面描述 → Danbooru 标签序列」转换。
++    // ① 先询问已启用的 Mod：api.provide('image.promptPlan', async ctx => ...)；
++    //    NAI 分角色等供应商专属方案由 Mod 返回 { base, characters }；Mod 停用则不生效。
++    // ② 无 Mod 方案时走内置扁平标签转换（ComfyUI / relay / 默认回退）。
++    // alreadyPrepared / disableRAG / skipOptimization 这些已经定稿的路径保持原样；
++    // 失败时回退原描述，不阻塞生图。
++    const tagifyEligible = opts.tagify !== false && opts.alreadyPrepared !== true && opts.skipOptimization !== true && opts.disableRAG !== true;
++    let structuredPrompt = null;
++    let promptForPreparation = rawPrompt;
++    let preparedCharacterCaptions = null;
++    const tagifyOptions = {
++      featureId: opts.tagifyFeatureId || 'private.image',
++      label: opts.tagifyLabel || '生图提示词转标签',
++      signal,
++      timeout: opts.tagifyTimeout ?? 30000,
++      characterHints: Array.isArray(opts.imageCharacters) ? opts.imageCharacters : [],
++    };
++    if (tagifyEligible) {
++      // 固定人物形象标签（首次/人设改动后生成一次，之后直接读缓存）。
++      if (Array.isArray(opts.imageCharacters)) {
++        for (const hint of opts.imageCharacters) {
++          const characterId = Number(hint?.id);
++          if (!Number.isSafeInteger(characterId) || characterId <= 0) continue;
++          try {
++            const appearance = await ensureCharacterAppearance(characterId);
++            if (appearance?.tags?.length) {
++              hint.attributes = [...new Set([...(Array.isArray(hint.attributes) ? hint.attributes : []), ...appearance.tags])];
++            }
++            if (appearance?.text) hint.appearanceText = appearance.text;
++          } catch (error) {
++            console.warn(`[characterAppearance] 角色 ${characterId} 固定形象读取失败: ${error?.message || error}`);
++          }
++        }
++      }
++      try {
++        const plan = await queryProvider('image.promptPlan', {
++          rawPrompt,
++          provider,
++          apiFormat: config.comfyui.novelaiApiFormat,
++          model: config.comfyui.novelaiModel,
++          scene: opts.promptScene || opts.scene || 'chat',
++          ragQuery: opts.ragQuery || '',
++          imageCharacters: Array.isArray(opts.imageCharacters) ? opts.imageCharacters : [],
++        });
++        if (plan && typeof plan === 'object' && typeof plan.base === 'string' && Array.isArray(plan.characters)) {
++          const characters = plan.characters
++            .map(character => ({
++              name: String(character?.name || '').trim(),
++              prompt: String(character?.prompt || character?.char_caption || '').trim(),
++            }))
++            .filter(character => character.prompt);
++          structuredPrompt = { base: String(plan.base).trim(), characters };
++        }
++      } catch (error) {
++        console.warn('[imagePlan] Mod 规划失败，使用内置标签转换:', error?.message || error);
++      }
++      if (!structuredPrompt) {
++        try {
++          const tagified = await tagifyImagePrompt(rawPrompt, tagifyOptions);
++          if (tagified) promptForPreparation = tagified;
++        } catch (error) {
++          console.warn('[imageTagify] 转换失败，使用原提示词:', error?.message || error);
++        }
++      }
++    }
++    const prepareOptions = {
+       ragQuery: opts.ragQuery,
+       disableRAG: opts.disableRAG === true,
+       scene: opts.promptScene || opts.scene || 'chat',
+       alreadyPrepared: opts.alreadyPrepared === true,
+       skipOptimization: opts.skipOptimization === true,
+       ragTimeoutMs: opts.ragTimeoutMs,
+-    });
+-    let promptRefined = preparation.promptRefined;
++    };
++    let preparation;
++    let promptRefined;
++    let submissionPrompt;
++    if (structuredPrompt) {
++      const basePrep = await prepareImagePrompt(structuredPrompt.base, prepareOptions);
++      const characters = [];
++      for (const character of structuredPrompt.characters) {
++        const characterPrep = await prepareImagePrompt(character.prompt, prepareOptions);
++        characters.push({ name: character.name, prompt: characterPrep.promptRefined || character.prompt });
++      }
++      preparation = basePrep;
++      preparedCharacterCaptions = characters;
++      submissionPrompt = basePrep.promptRefined;
++      promptRefined = [basePrep.promptRefined, ...characters.map(character => character.prompt)]
++        .filter(Boolean).join(', ');
++    } else {
++      preparation = await prepareImagePrompt(promptForPreparation, prepareOptions);
++      promptRefined = preparation.promptRefined;
++      submissionPrompt = promptRefined;
++    }
++    if (preparedCharacterCaptions && provider === 'novelai') {
++      submissionOptions.characterCaptions = preparedCharacterCaptions;
++      submissionPrompt = structuredPrompt ? submissionPrompt : promptRefined;
++    } else if (preparedCharacterCaptions) {
++      // 非 NovelAI 不支持 char_captions：把分角色结果扁平化后提交。
++      submissionPrompt = promptRefined;
++    }
+     if (context) {
+       const negative = provider === 'novelai' ? config.comfyui.novelaiNegativePrompt || ''
+         : opts.negativePrompt ?? config.comfyui.negativePrompt ?? '';
+@@ -670,6 +794,11 @@ async function _execute(rawPrompt, opts) {
+         } : {}),
+       });
+     }
++    // 只影响正向全局提示词；不需要时保持原样，绝不改负向提示词。
++    if (opts.nsfw === true) {
++      submissionPrompt = prependNsfwTag(submissionPrompt);
++      promptRefined = prependNsfwTag(promptRefined);
++    }
+     opts.onPromptPrepared?.(promptRefined);
+     if (_limitEnabled()) {
+       await acquireSlot(signal);
+@@ -677,7 +806,7 @@ async function _execute(rawPrompt, opts) {
+     }
+     signal?.throwIfAborted();
+     if (isImageProviderUnavailable(provider)) return unavailableWithTrace(context);
+-    const result = await saveGameOutput(await submitWithRetry(promptRefined, submissionOptions), opts);
++    const result = await saveGameOutput(await submitWithRetry(submissionPrompt, submissionOptions), opts);
+     if (context) notifyCode('image.done', { ...context, success: result.success, promptRefined,
+       workflowMode: result.wfMode, durationMs: Date.now() - started, imageCount: result.images?.length || 0 });
+     return {
+diff --git a/agent-core/src/services/novelaiClient.js b/agent-core/src/services/novelaiClient.js
+index ce5bd9f..682fb2b 100644
+--- a/agent-core/src/services/novelaiClient.js
++++ b/agent-core/src/services/novelaiClient.js
+@@ -33,13 +33,32 @@ export function novelaiEndpoint({ apiFormat, url }, operation = 'generate') {
+ 
+ export function buildNovelaiBody(prompt, options) {
+   const { model = 'nai-diffusion-4-5-full', width = 1216, height = 832, steps = 28,
+-    sampler = 'k_euler_ancestral', noiseSchedule = 'karras', scale = 5, negativePrompt = '' } = options;
++    sampler = 'k_euler_ancestral', noiseSchedule = 'karras', scale = 5, negativePrompt = '',
++    characterCaptions = [] } = options;
++  const chars = (Array.isArray(characterCaptions) ? characterCaptions : [])
++    .map(item => {
++      const caption = String(item?.prompt ?? item?.char_caption ?? '').trim();
++      if (!caption) return null;
++      const center = item?.center && Number.isFinite(Number(item.center.x)) && Number.isFinite(Number(item.center.y))
++        ? { x: Number(item.center.x), y: Number(item.center.y) }
++        : { x: 0.5, y: 0.5 };
++      return { char_caption: caption, centers: [center] };
++    })
++    .filter(Boolean);
++  const flatPrompt = chars.length ? [prompt, ...chars.map(item => item.char_caption)].filter(Boolean).join(', ') : prompt;
+   if (normalizeNovelaiFormat(options.apiFormat) === 'relay') {
+-    return { model, prompt, size: `${width}x${height}`, steps, sampler, noise_schedule: noiseSchedule,
++    return { model, prompt: flatPrompt, size: `${width}x${height}`, steps, sampler, noise_schedule: noiseSchedule,
+       scale, negative_prompt: negativePrompt, n: 1, response_format: 'b64_json' };
+   }
+   const modern = /^nai-diffusion-(4|5)-/.test(model);
+-  return { action: 'generate', input: prompt, model, parameters: {
++  const input = modern ? prompt : flatPrompt;
++  const characterPrompts = chars.map(item => ({
++    prompt: item.char_caption,
++    uc: '',
++    center: item.centers[0],
++    enabled: true,
++  }));
++  return { action: 'generate', input, model, parameters: {
+     params_version: model.startsWith('nai-diffusion-5-') ? 4 : modern ? 3 : 1,
+     width, height, steps, sampler, noise_schedule: noiseSchedule, scale,
+     seed: randomInt(0, 0x100000000), n_samples: 1, image_format: 'png',
+@@ -47,8 +66,8 @@ export function buildNovelaiBody(prompt, options) {
+     legacy: false, legacy_v3_extend: false, sm: false, sm_dyn: false,
+     dynamic_thresholding: false, uncond_scale: 1, prefer_brownian: true,
+     ...(modern ? {
+-      use_coords: false, characterPrompts: [],
+-      v4_prompt: { caption: { base_caption: prompt, char_captions: [] }, use_coords: false, use_order: true },
++      use_coords: false, characterPrompts,
++      v4_prompt: { caption: { base_caption: input, char_captions: chars }, use_coords: false, use_order: true },
+       v4_negative_prompt: { caption: { base_caption: negativePrompt, char_captions: [] }, legacy_uc: false },
+     } : {}),
+   } };
+diff --git a/agent-core/src/services/nsfwPromptContext.js b/agent-core/src/services/nsfwPromptContext.js
+new file mode 100644
+index 0000000..521bee8
+--- /dev/null
++++ b/agent-core/src/services/nsfwPromptContext.js
+@@ -0,0 +1,91 @@
++import { createHash } from 'node:crypto';
++import { chatSync } from '../llm/llm-client.js';
++
++const NSFW_SYSTEM = `你是聊天配图的 NSFW 内容判定器。只根据给定的最近对话，判断这一轮配图是否需要成人/性化内容的正向全局提示词（NSFW）。
++判「是」：对话正在明确进行性行为、性描写、性暗示或性挑逗、情趣/暴露穿着、裸体、性化身体展示，且这轮配图明显是成人向。
++判「否」：日常聊天、情绪、工作、问候、非性冒险、单纯亲密/拥抱/亲吻但不性化、讨论规则或测试内容等。
++只输出「是」或「否」，不要解释。`;
++
++// 只在模型判定失败时兜底；正常判定交给上下文模型。
++const NSFW_FALLBACK_RE = /(?:做爱|性交|口交|肛交|插入|抽插|射精|内射|高潮|自慰|阴茎|肉棒|鸡巴|阴道|阴蒂|乳头|下体|后庭|精液|体液|发情|母狗|淫|骚|色情|情趣|裸体|全裸|脱光|一丝不挂|操我|舔|骑乘|\bnsfw\b|\bsex\b|\bnude\b|\bnaked\b|\bpussy\b|\bcock\b|\bdick\b|\bcum\b|\borgasm\b|\bfuck\w*\b|\bblowjob\b|\bahegao\b|\blingerie\b|\berotic\b|\blewd\b|\bexplicit\b)/i;
++
++const resultCache = new Map();
++const MAX_CACHE = 200;
++
++function cleanHistoryContent(content) {
++  let text = String(content || '');
++  const marker = text.lastIndexOf('</dynamic_context>');
++  if (marker >= 0) text = text.slice(marker + '</dynamic_context>'.length);
++  text = text.replace(/\s*\{["'“”「」]?prompt["'“”「」]?\s*:\s*"[^]*?"\s*\}/g, '');
++  return text.replace(/\s+/g, ' ').trim().slice(0, 800);
++}
++
++/** 只取最近对话（用户/角色消息），不取角色卡/人格/世界书。 */
++export function buildNsfwContext(history = []) {
++  if (!Array.isArray(history)) return '';
++  const lines = history
++    .filter(item => item && ['user', 'assistant'].includes(item.role))
++    .slice(-8)
++    .map(item => `${item.role === 'user' ? '用户' : '角色'}：${cleanHistoryContent(item.content)}`)
++    .filter(line => line.length > 3);
++  return lines.join('\n').slice(0, 5000);
++}
++
++export function buildNsfwContextFromMessages(messages = []) {
++  return buildNsfwContext(messages);
++}
++
++function cacheGet(key) {
++  if (!resultCache.has(key)) return undefined;
++  const value = resultCache.get(key);
++  resultCache.delete(key);
++  resultCache.set(key, value);
++  return value;
++}
++
++function cacheSet(key, value) {
++  if (resultCache.size >= MAX_CACHE) {
++    const oldest = resultCache.keys().next().value;
++    if (oldest !== undefined) resultCache.delete(oldest);
++  }
++  resultCache.set(key, value);
++}
++
++/**
++ * 判断当前对话是否应加 NSFW 正向全局提示词。
++ * 模型不可用/超时时用关键词兜底；空闲上下文不缓存失败。
++ */
++export async function shouldUseNsfwPrompt(contextText, { signal } = {}) {
++  const context = String(contextText || '').trim();
++  if (!context) return false;
++  const key = createHash('sha1').update(context).digest('hex');
++  const cached = cacheGet(key);
++  if (cached !== undefined) return cached;
++
++  let result = false;
++  try {
++    const raw = await chatSync(
++      [
++        { role: 'system', content: NSFW_SYSTEM },
++        { role: 'user', content: `最近对话：\n${context}\n\n这一轮配图是否需要 NSFW 正向提示词？只回答「是」或「否」。` },
++      ],
++      {
++        featureId: 'private.image',
++        label: 'NSFW上下文判定',
++        temperature: 0,
++        maxTokens: 16,
++        timeout: 8000,
++        thinkingEffort: 'low',
++        ...(signal ? { signal } : {}),
++      },
++    );
++    const answer = String(raw || '').trim();
++    result = /^[「“"'【]?\s*是/.test(answer);
++    console.log(`[nsfwPrompt] 上下文判定：${result ? '需要 NSFW' : '正常'}`);
++  } catch (error) {
++    result = NSFW_FALLBACK_RE.test(context);
++    console.warn(`[nsfwPrompt] 判定失败，使用关键词兜底：${result ? '需要 NSFW' : '正常'} (${error?.message || error})`);
++  }
++  cacheSet(key, result);
++  return result;
++}
+diff --git a/agent-core/src/services/outfitScene.js b/agent-core/src/services/outfitScene.js
+index 1e0abb6..153247c 100644
+--- a/agent-core/src/services/outfitScene.js
++++ b/agent-core/src/services/outfitScene.js
+@@ -27,6 +27,7 @@ import { getSystemRulesWithWorld } from '../db/worldRepository.js';
+ import { getWorldIntegrationRule } from '../builtinRules.js';
+ import { splitAppearanceSection, buildCharacterAppearanceSection } from './characterPersona.js';
+ import { buildSceneOutfitRequest, normalizeDesignScenes, parseSceneOutfitDesign } from './sceneOutfitPrompt.js';
++import { characterFixedTags, readCharacterAppearance } from './characterAppearance.js';
+ import { getLocalDateKey } from '../utils/localDate.js';
+ import { chatSync } from './lorebook/runtime.js';
+ 
+@@ -108,23 +109,45 @@ export function upsertSceneOutfits(characterId, outfits) {
+ 
+ // ── LLM 生成基础场景服装 ──────────────────────────────────
+ 
+-/** 仅设计三套换装；默认外观只作为基准，不进入返回值与保存流程。 */
+-export async function generateSceneOutfits(character, opts = {}) {
++function buildSceneOutfitDesignRequest(character, opts = {}) {
+   const persona = splitAppearanceSection(character?.base_prompt).before.trim();
+   if (!persona) throw new Error('角色人格为空，无法生成服装');
+   const targetScenes = normalizeDesignScenes(opts.scenes);
+   const world = getWorldSetting();
++  const fixedTags = characterFixedTags(character);
++  const appearanceRef = readCharacterAppearance(character)?.text;
++  const fixedBlock = [
++    fixedTags.length ? `【固定人物属性（来自人设，必须保留，不得改写）】${fixedTags.join(', ')}` : '',
++    appearanceRef ? `【固定人物形象参考（外貌/体型固定；服装按本次场景设计，不照搬参考里的服装）】\n${appearanceRef}` : '',
++  ].filter(Boolean).join('\n\n');
++  const baseAppearance = [String(opts.baseAppearance || '').trim(), fixedBlock].filter(Boolean).join('\n\n');
+   const request = buildSceneOutfitRequest({
+     systemRules: getSystemRulesWithWorld({ roleplay: false }),
+     worldRule: world ? getWorldIntegrationRule('world_outfit') : '',
+     persona,
+     shortPrompt: character?.short_prompt,
+     displayName: character?.display_name || '角色',
+-    baseAppearance: String(opts.baseAppearance || '').trim(),
++    baseAppearance,
+     scenes: targetScenes,
+     instruction: opts.instruction,
+     currentOutfits: opts.instruction?.trim() ? listSceneOutfits(character.id) : [],
+   });
++  return { targetScenes, request };
++}
++
++/** 只返回将要发给模型的完整服装生成提示词，不调用模型、不出图。 */
++export function previewSceneOutfitPrompt(character, opts = {}) {
++  const { targetScenes, request } = buildSceneOutfitDesignRequest(character, opts);
++  const promptText = request.messages.map(message => {
++    const content = typeof message.content === 'string' ? message.content : JSON.stringify(message.content, null, 2);
++    return `【${message.role}】\n${content}`;
++  }).join('\n\n');
++  return { promptText, targetScenes };
++}
++
++/** 仅设计三套换装；默认外观只作为基准，不进入返回值与保存流程。 */
++export async function generateSceneOutfits(character, opts = {}) {
++  const { targetScenes, request } = buildSceneOutfitDesignRequest(character, opts);
+   const raw = await chatSync(request.messages, {
+     temperature: 0.8, response_format: { type: 'json_object' }, featureId: 'character.outfit', label: '场景服装生成',
+     lorebook: request.lorebook,
+diff --git a/agent-core/src/services/privateChatImageBuilder.js b/agent-core/src/services/privateChatImageBuilder.js
+index b947fc7..f9a096e 100644
+--- a/agent-core/src/services/privateChatImageBuilder.js
++++ b/agent-core/src/services/privateChatImageBuilder.js
+@@ -20,6 +20,9 @@ import { getLightNoteWithWeather } from './timeLight.js';
+ import { matchSceneCharacters } from './characterSearch.js';
+ import { getUserImageName, matchUser } from './userSearch.js';
+ import { SHARED_IMAGE_PROMPT_RULE, buildSharedImageTask } from './privateChatImagePrompt.js';
++import { characterBodyTags, characterPersonTag, userBodyTags, userPersonTag } from './characterPersonTags.js';
++import { readCharacterAppearance } from './characterAppearance.js';
++import { buildNsfwContext, shouldUseNsfwPrompt } from './nsfwPromptContext.js';
+ 
+ function imageReferences(db, scanText, characterId) {
+   const referencesUser = matchUser(scanText);
+@@ -34,7 +37,9 @@ function imageReferences(db, scanText, characterId) {
+ 
+     crossBlocks.push(...crossChars.map(c => {
+       const name = extractCharacterEnglishName(c);
+-      return `[${c.display_name}${name ? ` / ${name}` : ''}]\n${buildImageCrossRefInfo(c)}`;
++      const attr = [characterPersonTag(c), ...characterBodyTags(c)].filter(Boolean).join('、');
++      const appearanceRef = readCharacterAppearance(c)?.text;
++      return `[${c.display_name}${name ? ` / ${name}` : ''}]\n${attr ? `【固定人物属性（来自人设，必须显式保留）】${attr}\n` : ''}${appearanceRef ? `【固定人物形象参考（服装仅风格参考，以当前场景服装为准）】${appearanceRef}\n` : ''}${buildImageCrossRefInfo(c)}`;
+     }));
+ 
+     crossRefCharIdsForImage = crossChars.map(c => c.id);
+@@ -42,7 +47,8 @@ function imageReferences(db, scanText, characterId) {
+ 
+   // 文本里提到用户本人时同样注入其资料（用户不是角色：没有 id、没有 LoRA）
+   if (referencesUser) {
+-    crossBlocks.push(`[${getUserImageName()}]\n${buildUserImageCrossRefInfo()}`);
++    const userAttr = [userPersonTag(), ...userBodyTags()].filter(Boolean).join('、');
++    crossBlocks.push(`[${getUserImageName()}]${userAttr ? `\n【固定人物属性（来自设置，必须显式保留）】${userAttr}` : ''}\n${buildUserImageCrossRefInfo()}`);
+   }
+ 
+   if (crossBlocks.length > 0) {
+@@ -111,6 +117,14 @@ export function buildImagePromptMessages(conversationId, character, source = { k
+   let personalityPrompt = buildCharacterPersona(character || {}, {
+     variant: 'full', ...(isSharedImage && !isLivePhoto ? { outfits: null } : {}),
+   }) || DEFAULT_PRIVATE_CHAT_PERSONA;
++  const mainPersonAttr = [characterPersonTag(character), ...characterBodyTags(character)].filter(Boolean).join('、');
++  if (mainPersonAttr) {
++    personalityPrompt += `\n\n【固定人物属性（来自人设，必须显式保留，不得改写）】${mainPersonAttr}`;
++  }
++  const mainAppearanceRef = readCharacterAppearance(character)?.text;
++  if (mainAppearanceRef) {
++    personalityPrompt += `\n\n【固定人物形象参考（服装仅风格参考，具体服装以当前场景为准）】\n${mainAppearanceRef}`;
++  }
+   const imagePromptRule = getGlobalRule('image_prompt');
+ 
+   // 2. 加载最近 3 轮历史（生图任务只需锚点上下文，取太多稀释注意力）
+@@ -177,6 +191,8 @@ export function buildImagePromptMessages(conversationId, character, source = { k
+       const parts = [];
+       parts.push(`对话中另一个人是"${userName}"`);
+       if (u.gender) parts.push(`**性别：${u.gender}**（这是不可变更的事实，不受角色关系或场景影响）`);
++      const userAttr = [userPersonTag(), ...userBodyTags()].filter(Boolean).join('、');
++      if (userAttr) parts.push(`**人物属性：${userAttr}**（来自用户设置，必须原样保留）`);
+       if (u.appearance) parts.push(`外观特征：${u.appearance}`);
+       if (u.persona) parts.push(`其他说明：${u.persona}`);
+       return [{
+@@ -262,10 +278,18 @@ export function buildProactiveImagePromptMessages(db, character, { greeting, mot
+     world && getWorldIntegrationRule('photo'),
+     getGlobalRule('image_prompt')?.rule_content || IMAGE_PROMPT_RULE.rule_content,
+   ].filter(Boolean);
+-  const personalityPrompt = appendOathRing(
++  let personalityPrompt = appendOathRing(
+     buildCharacterPersona(character, { variant: 'full', person: '角色' }) || character.display_name,
+     character.id, getUserImageName(), { isFirstPerson: false, charName: '角色' },
+   );
++  const proactivePersonAttr = [characterPersonTag(character), ...characterBodyTags(character)].filter(Boolean).join('、');
++  if (proactivePersonAttr) {
++    personalityPrompt += `\n\n【固定人物属性（来自人设，必须显式保留，不得改写）】${proactivePersonAttr}`;
++  }
++  const proactiveAppearanceRef = readCharacterAppearance(character)?.text;
++  if (proactiveAppearanceRef) {
++    personalityPrompt += `\n\n【固定人物形象参考（服装仅风格参考，具体服装以当前场景为准）】\n${proactiveAppearanceRef}`;
++  }
+   const { crossRefCharIdsForImage, crossRefImageMsgs, referencesUser } = imageReferences(db, greeting, character.id);
+   const environment = imageEnvironment(db, character, matchUser(greeting));
+   const msgs = [
+@@ -299,6 +323,20 @@ function imageCharacterOptions(db, characterId, frozen) {
+   const primaryLoras = includeCharacter ? parseCharacterLoras(character) : [];
+   const actors = primaryLoras.length ? [characterLoraActor(character, { required: true })] : [];
+   const options = { characterLoraActors: [...actors, ...crossCharacters.map(c => characterLoraActor(c))] };
++  options.imageCharacters = [
++    ...(includeCharacter && character ? [{
++      id: character.id, name: character.name, displayName: character.display_name,
++      attributes: [characterPersonTag(character), ...characterBodyTags(character)].filter(Boolean),
++    }] : []),
++    ...crossCharacters.map(c => ({
++      id: c.id, name: c.name, displayName: c.display_name,
++      attributes: [characterPersonTag(c), ...characterBodyTags(c)].filter(Boolean),
++    })),
++    ...(frozen.referencesUser ? [{
++      id: null, name: 'user', displayName: getUserImageName(),
++      attributes: [userPersonTag(), ...userBodyTags()].filter(Boolean),
++    }] : []),
++  ];
+   options.modSubjects = {
+     scene: 'private', ids: [...(includeCharacter ? [characterId] : []), ...crossCharacters.map(c => c.id)],
+     solo: includeCharacter && !crossCharacters.length && frozen.referencesUser === false,
+@@ -324,6 +362,9 @@ export async function executePrivateImage(conversationId, { taskId, rawId, messa
+   const binding = current.get();
+   if (!binding) return;
+   const proactive = binding.user_raw_id == null;
++  const nsfwContext = buildNsfwContext(frozen?.lorebook?.history || [])
++    || String(frozen?.lastTurnDialogue || frozen?.ragQuery || '');
++  const nsfwPromise = shouldUseNsfwPrompt(nsfwContext).catch(() => false);
+ 
+   try {
+     if (!prompt) {
+@@ -339,9 +380,11 @@ export async function executePrivateImage(conversationId, { taskId, rawId, messa
+     }
+     db.prepare("UPDATE image_tasks SET status='running',prompt_original=?,prompt_refined=? WHERE id=?").run(prompt, prompt, taskId);
+ 
++    const nsfw = await nsfwPromise;
+     const result = await generateImage(prompt, {
+       scene: proactive ? 'moments' : 'chat',
+       ...(proactive ? { promptScene: 'proactive', priority: 'low' } : {}),
++      nsfw,
+       ragQuery: frozen.ragQuery || '', ragTimeoutMs: RAG_TIMEOUT_FAST_MS,
+       ...frozen.imageConfig,
+       ...imageCharacterOptions(db, Number(conversationId.slice(5)), frozen),
+diff --git a/web-ui/src/api/index.js b/web-ui/src/api/index.js
+index 38dbdbc..6c4fe11 100644
+--- a/web-ui/src/api/index.js
++++ b/web-ui/src/api/index.js
+@@ -9,6 +9,12 @@ function submitBackground(path, body = {}) {
+ }
+ 
+ export const getWardrobeCandidates = id => request(`/characters/${encodeURIComponent(id)}/wardrobe/candidates`)
++export const saveSceneStandingPrompt = (characterId, scene, prompt) => request(`/characters/${encodeURIComponent(characterId)}/standings/${encodeURIComponent(scene)}/prompt`, { method: 'PUT', body: { prompt } })
++export const getCharacterImagePromptAttrs = id => request(`/characters/${encodeURIComponent(id)}/image-prompt-attrs`)
++export const saveCharacterImagePromptAttrs = (id, body) => request(`/characters/${encodeURIComponent(id)}/image-prompt-attrs`, { method: 'PUT', body })
++export const resetCharacterImagePromptAttrs = id => request(`/characters/${encodeURIComponent(id)}/image-prompt-attrs`, { method: 'DELETE' })
++export const regenerateCharacterAppearance = id => request(`/characters/${encodeURIComponent(id)}/image-prompt-attrs/regenerate-appearance`, { method: 'POST' })
++export const extractCharacterAppearanceTags = (id, text) => request(`/characters/${encodeURIComponent(id)}/image-prompt-attrs/extract-appearance`, { method: 'POST', body: { text } })
+ export const createWardrobeCandidate = (id, body) => request(`/characters/${encodeURIComponent(id)}/wardrobe/candidates`, { method: 'POST', body })
+ export const deleteWardrobeCandidate = (id, candidateId) => request(`/characters/${encodeURIComponent(id)}/wardrobe/candidates/${encodeURIComponent(candidateId)}`, { method: 'DELETE' })
+ 
+@@ -290,6 +296,11 @@ export function generateSceneOutfits(characterId, save = false, extra = {}) {
+   return request(`/characters/${characterId}/outfits/generate`, { method: 'POST', body: { save, ...extra } })
+ }
+ 
++/** 只取服装生成用的完整提示词（不调用模型、不出图） */
++export function previewSceneOutfits(characterId, extra = {}) {
++  return request(`/characters/${characterId}/outfits/prompt-preview`, { method: 'POST', body: extra })
++}
++
+ /** 批量保存四套场景服装（同场景已存在则更新描述） */
+ export function saveSceneOutfits(characterId, outfits) {
+   return request(`/characters/${characterId}/outfits/scene`, { method: 'PUT', body: { outfits } })
+diff --git a/web-ui/src/components/CharacterStandingPanel.vue b/web-ui/src/components/CharacterStandingPanel.vue
+index 47584f0..1cdc02b 100644
+--- a/web-ui/src/components/CharacterStandingPanel.vue
++++ b/web-ui/src/components/CharacterStandingPanel.vue
+@@ -106,6 +106,12 @@ variant="icon" size="sm"
+               <linshe-button variant="primary" :size="controlSize" :loading="ctl.generating" :disabled="ctl.busy" @click="ctl.generate">生成「{{ ctl.sceneLabel }}」形象</linshe-button>
+             </template>
+           </div>
++          <div class="standing-prompt-row" v-if="ctl.pendingConfirm">
++            <linshe-button variant="primary" :size="controlSize" @click="ctl.openPending()">查看待确认立绘</linshe-button>
++          </div>
++          <div class="standing-prompt-row" v-if="hasPromptEditor">
++            <linshe-button variant="secondary" :size="controlSize" :disabled="ctl.busy && !ctl.pendingConfirm" @click="promptOpen = true">查看/编辑提示词</linshe-button>
++          </div>
+           <div class="standing-manage-btns">
+             <linshe-button variant="secondary" :size="controlSize" :disabled="switchLocked" @click="pickFile">上传形象</linshe-button>
+             <linshe-button v-if="ctl.displayUrl" variant="ghost" :size="controlSize" :disabled="ctl.busy" @click="ctl.remove">删除形象</linshe-button>
+@@ -113,6 +119,17 @@ variant="icon" size="sm"
+         </div>
+       </Transition>
+       <input ref="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden @change="onFileChange" />
++      <linshe-modal v-model="promptOpen" title="立绘提示词" wide>
++        <div class="standing-prompt-modal">
++          <p class="standing-prompt-hint">当前场景的固定形象提示词；可以查看、修改后保存，或直接按这段提示词重新出图。</p>
++          <linshe-input v-model="ctl.prompt" type="textarea" :rows="8" :disabled="ctl.busy && !ctl.pendingConfirm" aria-label="立绘提示词" />
++        </div>
++        <template #footer>
++          <linshe-button variant="secondary" :disabled="savingPrompt" @click="promptOpen = false">取消</linshe-button>
++          <linshe-button variant="secondary" :loading="savingPrompt" :disabled="ctl.busy && !ctl.pendingConfirm" @click="savePromptOnly">保存提示词</linshe-button>
++          <linshe-button variant="primary" :loading="ctl.generating" :disabled="ctl.busy || !String(ctl.prompt || '').trim() || String(ctl.prompt || '').trim().length < 10" @click="regenerateWithPrompt">按此提示词重绘</linshe-button>
++        </template>
++      </linshe-modal>
+     </div>
+   </div>
+ </template>
+@@ -125,6 +142,7 @@ import { computed, ref, watch } from 'vue'
+ 
+ import LinsheButton from './ui/LinsheButton.vue'
+ import LinsheInput from './ui/LinsheInput.vue'
++import LinsheModal from './ui/LinsheModal.vue'
+ 
+ const props = defineProps({
+   character: { type: Object, default: null },
+@@ -137,6 +155,33 @@ const props = defineProps({
+ // 只保存过渡与轮播计时状态；角色与形象数据仍由父组件管理。
+ const slideDirection = ref(1)
+ const sceneSwitching = ref(false)
++const promptOpen = ref(false)
++const savingPrompt = ref(false)
++const hasPromptEditor = computed(() => typeof props.ctl.savePrompt === 'function')
++async function savePromptOnly() {
++  if (savingPrompt.value || !hasPromptEditor.value) return
++  savingPrompt.value = true
++  try {
++    const ok = await props.ctl.savePrompt(props.ctl.prompt)
++    if (ok) promptOpen.value = false
++  } finally {
++    savingPrompt.value = false
++  }
++}
++async function regenerateWithPrompt() {
++  if (savingPrompt.value || !hasPromptEditor.value) return
++  const prompt = String(props.ctl.prompt || '').trim()
++  if (prompt.length < 10) return
++  savingPrompt.value = true
++  try {
++    const ok = await props.ctl.savePrompt(prompt)
++    if (!ok) return
++    promptOpen.value = false
++    props.ctl.regenerate()
++  } finally {
++    savingPrompt.value = false
++  }
++}
+ // 只在本地提交或上传期间锁定目标。独立场景的后台绘制允许切换和手动上传。
+ const switchLocked = computed(() => props.ctl.uploading || (props.ctl.switchLocked ?? props.ctl.busy))
+ const autoplayStoppedByWheel = ref(false)
+@@ -371,13 +416,16 @@ function onFileChange(e) {
+ .standing-mode-badge.is-disabled { opacity: 0.5; cursor: default; }
+ .standing-func-btns { display: flex; align-items: center; gap: 8px; }
+ .standing-func-btns > :first-child { flex: 1; }
++.standing-prompt-row > * { width: 100%; }
+ /* 上传 / 删除立绘并排各占一半 */
+ .standing-manage-btns { display: flex; align-items: center; gap: 8px; }
+ .standing-manage-btns > * { flex: 1; min-width: 0; }
++.standing-prompt-modal { display: flex; flex-direction: column; gap: 10px; padding: 10px 0; }
++.standing-prompt-hint { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
+ .standing-func-enter-active { transition: all 0.3s cubic-bezier(0.3, 1.35, 0.55, 1); overflow: hidden; }
+ .standing-func-leave-active { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; }
+ .standing-func-enter-from, .standing-func-leave-to { opacity: 0; max-height: 0; transform: translateY(-8px); }
+-.standing-func-enter-to, .standing-func-leave-from { opacity: 1; max-height: 150px; transform: translateY(0); }
++.standing-func-enter-to, .standing-func-leave-from { opacity: 1; max-height: 240px; transform: translateY(0); }
+ 
+ /* ── 内联变体（手机端）：正文里的普通卡片，不做悬浮入场 ── */
+ .detail-standing.is-inline {
+diff --git a/web-ui/src/components/ExpressionStandingManager.vue b/web-ui/src/components/ExpressionStandingManager.vue
+index b21b8b4..c9553ed 100644
+--- a/web-ui/src/components/ExpressionStandingManager.vue
++++ b/web-ui/src/components/ExpressionStandingManager.vue
+@@ -30,6 +30,7 @@ v-if="editing.image_url" :key="editing.image_url" :src="editing.image_url" :asse
+           <template #actions>
+           <linshe-button size="sm" :disabled="locked || !editing.image_url || !prompt.trim()" :loading="working === 'hires'" @click="imageAction('hires').catch(() => {})">HiresFix</linshe-button>
+           <linshe-button size="sm" :disabled="locked" @click="fileInput?.click()">上传图片</linshe-button>
++          <linshe-button size="sm" :disabled="locked" :loading="submitting === 'single'" title="按固定人物形象、体型、外貌重新生成提示词并出图" @click="regeneratePrompt">重写提示词</linshe-button>
+           <linshe-button size="sm" :disabled="locked || !prompt.trim()" @click="regenerate">重新生成</linshe-button>
+           <linshe-button variant="ghost" size="sm" @click="showPrompt = !showPrompt">微调提示词</linshe-button>
+           <linshe-button variant="danger" size="sm" :disabled="locked || !editing.image_url" @click="removeImage">删除图片</linshe-button>
+@@ -38,6 +39,7 @@ v-if="editing.image_url" :key="editing.image_url" :src="editing.image_url" :asse
+         <div v-if="!editing.image_url" class="es-toolbar">
+           <linshe-button size="sm" :disabled="locked || !editing.image_url || !prompt.trim()" :loading="working === 'hires'" @click="imageAction('hires').catch(() => {})">HiresFix</linshe-button>
+           <linshe-button size="sm" :disabled="locked" @click="fileInput?.click()">上传图片</linshe-button>
++          <linshe-button size="sm" :disabled="locked" :loading="submitting === 'single'" title="按固定人物形象、体型、外貌重新生成提示词并出图" @click="regeneratePrompt">重写提示词</linshe-button>
+           <linshe-button size="sm" :disabled="locked || !prompt.trim()" @click="regenerate">重新生成</linshe-button>
+           <linshe-button variant="ghost" size="sm" @click="showPrompt = !showPrompt">微调提示词</linshe-button>
+           <linshe-button variant="danger" size="sm" :disabled="locked || !editing.image_url" @click="removeImage">删除图片</linshe-button>
+@@ -105,7 +107,7 @@ import TownImageEditor from './town/TownImageEditor.vue'
+ import TownPromptPanel from './town/TownPromptPanel.vue'
+ import * as api from '../api/index.js'
+ import { onEvent } from '../stores/unifiedStream.js'
+-const props = defineProps({ open: Boolean, character: Object, player: Boolean, initialOutfitScene: { type: String, default: 'work' } })
++const props = defineProps({ open: Boolean, character: Object, player: Boolean, initialOutfitScene: { type: String, default: 'work' }, initialSlotId: { type: String, default: '' }, autoOpenPrompt: { type: Boolean, default: false } })
+ defineEmits(['close'])
+ const { outfitConfirmation, confirmStandingOutfits, chooseOutfitPolicy } = useStandingOutfitConfirmation()
+ const confirm = inject('confirm', async () => false)
+@@ -174,7 +176,7 @@ const targets = computed(() => slots.value.map(s => s.id))
+ const missingTargets = computed(() => slots.value.filter(s => !s.image_url).map(s => s.id))
+ const imageCount = computed(() => slots.value.filter(s => s.image_url).length)
+ const jobText = computed(() => ({ queued: '等待任务', outfits: '正在自动补全所选服装，完成后继续生成立绘…', stopping: '当前步骤完成后停止，不再提交下一张', paused: '任务已停止，可按原设置继续剩余立绘，或修改服装与生成方向后重新生成本批次', prompts: '正在一次生成全部提示词…', generating: `正在逐张出图 ${job.value?.completed || 0}/${JSON.parse(job.value?.slots_json || '[]').length}`, done: '本批次已完成', partial_failed: '部分图片失败，可单独重试', failed: '任务失败' })[job.value?.status] || '')
+-let timer, requestSeq = 0, directionJobId = ''
++let timer, requestSeq = 0, directionJobId = '', initialSlotHandled = false
+ async function refresh() {
+   if (!props.open || !subject.value) return
+   const seq = ++requestSeq
+@@ -190,12 +192,21 @@ async function refresh() {
+     touchLines.value = data.touchLines || {status:"empty"}
+     reference.value = data.reference || null
+     slots.value = data.slots; jobs.value = data.jobs; busy.value = data.busy
++    if (!initialSlotHandled && props.autoOpenPrompt && props.initialSlotId) {
++      const slot = slots.value.find(item => item.id === props.initialSlotId) || slots.value.find(item => item.id === 'normal')
++      if (slot) {
++        initialSlotHandled = true
++        edit(slot)
++        showPrompt.value = true
++      }
++    }
+   } catch (e) { if (seq === requestSeq) error.value = e.message }
+ }
+ watch(() => [props.open, subject.value], () => {
+   chooseOutfitPolicy()
+   clearInterval(timer); requestSeq++
+   directionJobId = ''
++  initialSlotHandled = false
+   showPrompt.value = false
+   showTouchLines.value = false
+   if (props.open) {
+@@ -221,6 +232,30 @@ async function start(ids, { reusePrompts = false, missingOnly = false } = {}) {
+   catch (e) { error.value = e.message }
+   finally { submitting.value = '' }
+ }
++async function regeneratePrompt() {
++  if (locked.value || controlling.value || !editingId.value) return
++  error.value = ''
++  submitting.value = 'single'
++  try {
++    const id = subject.value
++    const body = {
++      slotIds: [editingId.value],
++      requirement: requirement.value,
++      outfitScene: outfitScene.value,
++      reusePrompts: false,
++    }
++    const missingOutfitPolicy = props.player ? undefined : await confirmStandingOutfits(() => api.preflightExpressionStandings(id, body))
++    if (missingOutfitPolicy === null) return
++    await api.generateExpressionStandings(id, { ...body, missingOutfitPolicy })
++    showPrompt.value = false
++    await refresh()
++  } catch (e) {
++    error.value = e.message
++  } finally {
++    submitting.value = ''
++  }
++}
++
+ async function savePrompt() {
+   try { await api.updateExpressionStandingPrompt(subject.value, editingId.value, prompt.value, generation.value); await refresh(); showPrompt.value = false; return true }
+   catch (e) { error.value = e.message; return false }
+diff --git a/web-ui/src/components/ResidentCharacterDetailModal.vue b/web-ui/src/components/ResidentCharacterDetailModal.vue
+index 5ed6a6d..1a905c9 100644
+--- a/web-ui/src/components/ResidentCharacterDetailModal.vue
++++ b/web-ui/src/components/ResidentCharacterDetailModal.vue
+@@ -150,6 +150,38 @@
+                           :disabled="detail.dirty || !!outfitGenerating || outfitBatchRunning" @busy="personaBusy = $event" @applied="applyPersonaResult"
+                         />
+                         <linshe-input :disabled="personaBusy" v-model="detail.editPersona" type="textarea" class="prompt-textarea" aria-label="人设提示词" @input="detail.dirty = true" />
++                        <div v-if="!profileAdapter" class="image-attr-toggle">
++                          <linshe-button variant="secondary" size="sm" :loading="imageAttrLoading" @click="toggleImageAttrEditor">
++                            {{ imageAttrOpen ? '收起生图属性' : '查看/修改生图属性' }}
++                          </linshe-button>
++                          <span class="split-hint">从人设固定提取的人物属性、体型属性；可手动覆盖</span>
++                        </div>
++                        <div v-if="imageAttrOpen" class="image-attr-panel">
++                          <p class="split-hint">保存后会优先生效；标签和文本都固定缓存，之后只有修改人设才会重新生成。</p>
++                          <div class="image-attr-field">
++                            <label>人物属性</label>
++                            <linshe-input v-model="imageAttrPerson" type="text" placeholder="例如 femboy、woman、man" aria-label="固定人物属性" />
++                          </div>
++                          <div class="image-attr-field">
++                            <label>体型属性</label>
++                            <linshe-input v-model="imageAttrBody" type="text" placeholder="例如 slender, narrow waist, wide hips" aria-label="固定体型属性" />
++                          </div>
++                          <div class="image-attr-field">
++                            <label>人物形象自然文本</label>
++                            <linshe-input v-model="imageAttrAppearanceText" type="textarea" :rows="5" placeholder="从人物卡生成；服装只写风格参考" aria-label="人物形象自然文本" />
++                          </div>
++                          <div class="image-attr-field">
++                            <label>固定外貌标签</label>
++                            <linshe-input v-model="imageAttrAppearanceTags" type="text" placeholder="例如 femboy, slender, short hair, brown eyes" aria-label="固定外貌标签" />
++                          </div>
++                          <p class="split-hint">自动提取：{{ imageAttrDerivedText }}</p>
++                          <div class="image-attr-actions">
++                            <linshe-button variant="primary" size="sm" :loading="imageAttrSaving" @click="saveImageAttrs">保存全部</linshe-button>
++                            <linshe-button variant="secondary" size="sm" :loading="imageAttrGenerating" @click="regenerateAppearance">从人物卡重新生成</linshe-button>
++                            <linshe-button variant="secondary" size="sm" :loading="imageAttrExtracting" @click="extractAppearanceTags">从文本重提标签</linshe-button>
++                            <linshe-button variant="secondary" size="sm" @click="resetImageAttrs">恢复自动提取</linshe-button>
++                          </div>
++                        </div>
+                       </template>
+                       <div v-else class="scene-block">
+                         <div class="scene-block-head">
+@@ -178,6 +210,15 @@
+                                 @click="generateOtherSceneOutfits(activeSceneOutfit.scene)"
+                               >重新生成{{ activeSceneOutfit.sceneLabel }}</linshe-button>
+                             </div>
++                            <div class="scene-outfit-prompt-row">
++                              <linshe-input
++                                v-model="detail.outfitRequirement" type="text" size="sm"
++                                :disabled="outfitBatchRunning || !!outfitGenerating"
++                                placeholder="服装提示词要求（可选）：例如更居家、露肩、保留针织开衫"
++                                aria-label="服装提示词要求"
++                              />
++                              <linshe-button variant="secondary" size="sm" :loading="outfitPromptLoading" @click="openOutfitPromptPreview">查看提示词</linshe-button>
++                            </div>
+                             <linshe-input
+                               v-model="activeSceneOutfit.description" type="textarea" rows="10" :disabled="outfitBatchRunning || !!outfitGenerating"
+                               :aria-label="`${activeSceneOutfit.scene === 'work' ? '默认' : activeSceneOutfit.sceneLabel}外观描述`"
+@@ -448,6 +489,17 @@
+       :current-appearance="detail.sceneOutfits.find(outfit => outfit.scene === clothingLibraryScene)?.description || ''"
+       @applied="applyClothingLibrary"
+     />
++    <linshe-modal v-model="outfitPromptOpen" title="服装生成提示词" wide>
++      <div class="outfit-prompt-modal">
++        <p class="split-hint">这是当前场景将发给模型的完整提示词：角色资料、默认外观、固定人物形象参考、现有服装和你的服装要求都在里面。修改要求请改上面的「服装提示词要求」。</p>
++        <p v-if="outfitPromptLoading" class="split-hint">正在构建提示词…</p>
++        <p v-else-if="outfitPromptError" class="outfit-prompt-error">{{ outfitPromptError }}</p>
++        <linshe-input v-else v-model="outfitPromptText" type="textarea" :rows="16" readonly aria-label="服装生成提示词" />
++      </div>
++      <template #footer>
++        <linshe-button variant="secondary" @click="outfitPromptOpen = false">关闭</linshe-button>
++      </template>
++    </linshe-modal>
+     <VoiceManagerModal v-if="!profileAdapter" v-model="showVoiceModal" :character="character" @saved="refreshVoiceLabel" />
+   </Teleport>
+ </template>
+@@ -533,6 +585,123 @@ const toastFn = inject('toast', () => {})
+ const isMobile = inject('isMobile', ref(false))
+ const imageEditTasks = useImageEditTasksStore()
+ 
++// ── 生图固定属性（人物属性 + 体型标签 + 人物形象参考）查看/修改 ──
++const imageAttrOpen = ref(false)
++const imageAttrLoading = ref(false)
++const imageAttrSaving = ref(false)
++const imageAttrGenerating = ref(false)
++const imageAttrExtracting = ref(false)
++const imageAttrDerived = ref({ person: '', body: [] })
++const imageAttrOverride = ref(null)
++const imageAttrHasOverride = ref(false)
++const imageAttrPerson = ref('')
++const imageAttrBody = ref('')
++const imageAttrAppearanceText = ref('')
++const imageAttrAppearanceTags = ref('')
++function imageAttrText(attrs) {
++  if (!attrs) return '未提取'
++  const person = attrs.person || ''
++  const body = Array.isArray(attrs.body) ? attrs.body : []
++  return [person, ...body].filter(Boolean).join('、') || '未提取'
++}
++const imageAttrDerivedText = computed(() => imageAttrText(imageAttrDerived.value))
++function parseImageAttrBody(text) {
++  return String(text || '').split(/[,，\n]+/).map(item => item.trim()).filter(Boolean)
++}
++function applyImageAttrData(data) {
++  if (data.derived) imageAttrDerived.value = data.derived
++  imageAttrOverride.value = data.override || null
++  imageAttrHasOverride.value = data.hasOverride === true
++  const effective = data.effective || data.derived || { person: '', body: [] }
++  imageAttrPerson.value = effective.person || ''
++  imageAttrBody.value = (Array.isArray(effective.body) ? effective.body : []).join(', ')
++  const appearance = data.appearance || { text: '', tags: [] }
++  imageAttrAppearanceText.value = appearance.text || ''
++  imageAttrAppearanceTags.value = (Array.isArray(appearance.tags) ? appearance.tags : []).join(', ')
++}
++async function loadImageAttrs() {
++  const id = props.character?.id
++  if (!id || props.profileAdapter) return
++  imageAttrLoading.value = true
++  try {
++    applyImageAttrData(await api.getCharacterImagePromptAttrs(id))
++  } catch (err) {
++    toastFn(err?.message || '读取生图属性失败', 'error')
++  } finally {
++    imageAttrLoading.value = false
++  }
++}
++function toggleImageAttrEditor() {
++  imageAttrOpen.value = !imageAttrOpen.value
++  if (imageAttrOpen.value) loadImageAttrs()
++}
++async function saveImageAttrs() {
++  const id = props.character?.id
++  if (!id || imageAttrSaving.value) return
++  imageAttrSaving.value = true
++  try {
++    applyImageAttrData(await api.saveCharacterImagePromptAttrs(id, {
++      person: imageAttrPerson.value.trim(),
++      body: parseImageAttrBody(imageAttrBody.value),
++      appearanceText: imageAttrAppearanceText.value.trim(),
++      appearanceTags: parseImageAttrBody(imageAttrAppearanceTags.value),
++    }))
++    toastFn('生图属性已保存', 'success')
++  } catch (err) {
++    toastFn(err?.message || '保存生图属性失败', 'error')
++  } finally {
++    imageAttrSaving.value = false
++  }
++}
++async function regenerateAppearance() {
++  const id = props.character?.id
++  if (!id || imageAttrGenerating.value) return
++  imageAttrGenerating.value = true
++  try {
++    applyImageAttrData(await api.regenerateCharacterAppearance(id))
++    toastFn('已从人物卡重新生成形象参考', 'success')
++  } catch (err) {
++    toastFn(err?.message || '生成形象参考失败', 'error')
++  } finally {
++    imageAttrGenerating.value = false
++  }
++}
++async function extractAppearanceTags() {
++  const id = props.character?.id
++  if (!id || imageAttrExtracting.value) return
++  const text = imageAttrAppearanceText.value.trim()
++  if (!text) { toastFn('先填写或生成人物形象自然文本', 'error'); return }
++  imageAttrExtracting.value = true
++  try {
++    applyImageAttrData(await api.extractCharacterAppearanceTags(id, text))
++    toastFn('已从形象文本重新提取外貌标签', 'success')
++  } catch (err) {
++    toastFn(err?.message || '提取外貌标签失败', 'error')
++  } finally {
++    imageAttrExtracting.value = false
++  }
++}
++async function resetImageAttrs() {
++  const id = props.character?.id
++  if (!id || imageAttrSaving.value) return
++  imageAttrSaving.value = true
++  try {
++    applyImageAttrData(await api.resetCharacterImagePromptAttrs(id))
++    toastFn('已恢复人设自动提取', 'success')
++  } catch (err) {
++    toastFn(err?.message || '恢复自动提取失败', 'error')
++  } finally {
++    imageAttrSaving.value = false
++  }
++}
++watch([() => props.visible, () => props.character?.id], ([visible]) => {
++  if (!visible) {
++    imageAttrOpen.value = false
++    imageAttrOverride.value = null
++    imageAttrHasOverride.value = false
++  } else if (imageAttrOpen.value) loadImageAttrs()
++})
++
+ // ── 布局口径：主面板 880px + 左立绘(300) + 右浮窗(228) 三栏并排至少要 1532px 视口 ──
+ // 手机、触屏平板及放不下侧栏的视口统一收进正文流，
+ // 否则左右两块悬浮窗会被截掉一截（平板上「两边看不全」的根因）。
+@@ -553,6 +722,7 @@ const detail = reactive({
+   originalAppearance: '', // 打开时的原外观段：工装被误清空时用它兜底，避免生图链路失去外观
+   sceneOutfits: [],       // 四套场景服装 [{ scene, sceneLabel, name, description }]
+   sceneTab: 0,            // 外观服装当前编辑第几套（标签页）
++  outfitRequirement: '',  // 本次服装生成的额外提示词要求（不落库）
+   relOpen: false,         // 角色关系列表是否展开（折叠后把人设编辑区让出来）
+   relationships: [],
+   relationshipsLoading: false,
+@@ -665,6 +835,10 @@ async function loadSceneOutfits(characterId) {
+ // 以工装为锚，只让模型换衣服，身体特征保持不变。
+ // 注意变量名别与立绘的 sceneGenerating 撞（那是「生成某场景立绘」用的）。
+ const outfitGenerating = ref('')
++const outfitPromptOpen = ref(false)
++const outfitPromptLoading = ref(false)
++const outfitPromptText = ref('')
++const outfitPromptError = ref('')
+ const activeOutfitBatch = computed(() => imageEditTasks.tasks.find(task =>
+   task.action === 'scene_outfits' && task.status === 'running' && Number(task.meta?.characterId) === Number(props.character?.id)
+ ))
+@@ -723,7 +897,12 @@ async function generateOtherSceneOutfits(scene = null) {
+       if (!job) profileOutfitDrafts = null
+       return
+     }
+-    const result = await api.generateSceneOutfits(c.id, true, { baseAppearance: base, scenes: targets, generateImages: true })
++    const result = await api.generateSceneOutfits(c.id, true, {
++      baseAppearance: base,
++      scenes: targets,
++      generateImages: true,
++      instruction: detail.outfitRequirement.trim(),
++    })
+     if (!result?.task_id) throw new Error('未收到后台任务，请重启后端加载自动生成形象功能')
+     outfitTaskDrafts.set(result.task_id, drafts)
+     await imageEditTasks.refresh()
+@@ -736,6 +915,32 @@ async function generateOtherSceneOutfits(scene = null) {
+   }
+ }
+ 
++async function openOutfitPromptPreview() {
++  const c = props.character
++  if (!c) return
++  const scene = activeSceneOutfit.value?.scene
++  const scenes = scene && scene !== 'work' ? [scene] : ['casual', 'home', 'sleep']
++  const base = workOutfitText.value.trim()
++  if (!base) { toastFn('先填写默认外观，才能查看服装生成提示词', 'warning'); return }
++  outfitPromptOpen.value = true
++  outfitPromptLoading.value = true
++  outfitPromptText.value = ''
++  outfitPromptError.value = ''
++  try {
++    const res = await api.previewSceneOutfits(c.id, {
++      baseAppearance: base,
++      scenes,
++      instruction: detail.outfitRequirement.trim(),
++    })
++    if (props.character?.id !== c.id) return
++    outfitPromptText.value = res.promptText || ''
++  } catch (err) {
++    outfitPromptError.value = err?.message || '读取服装提示词失败'
++  } finally {
++    outfitPromptLoading.value = false
++  }
++}
++
+ // ── Lora 设置状态 ──
+ const showLoraModal = ref(false)
+ const customWorkflows = ref([])
+@@ -902,6 +1107,7 @@ function init(c) {
+   standingFuncOpen.value = false
+   standingRequirement.value = ''
+   standingPrompt.value = ''
++  detail.outfitRequirement = ''
+   fetchOutfits()
+   api.getRelationships(c.id).then(res => {
+     detail.relationships = res.relationships || []
+@@ -1357,6 +1563,12 @@ const standingTask = computed(() => {
+   )
+ })
+ const standingTaskRunning = computed(() => standingTask.value?.status === 'running')
++const standingPendingConfirm = computed(() => standingTask.value?.status === 'pending_confirm')
++function openStandingPendingComparison() {
++  const task = standingTask.value
++  if (!task) return
++  imageEditTasks.deferred.delete(task.id)
++}
+ const sceneInBatch = computed(() => activeOutfitBatch.value?.meta?.scenes?.includes(currentSceneKey.value))
+ const standingBusy = computed(() => props.profileAdapter ? !!props.profileAdapter.standing?.busy :
+   !!(standingGenerating.value || standingReimageing.value || standingTask.value || sceneGenerating.value || sceneInBatch.value || standingUploading.value)
+@@ -1379,6 +1591,15 @@ const sceneGenerating = ref(false)
+ const currentStandingScene = computed(() => standingScenes.value[standingSceneIdx.value] || null)
+ const currentSceneLabel = computed(() => currentStandingScene.value?.scene === 'work' ? '默认' : (currentStandingScene.value?.sceneLabel || ''))
+ const currentSceneKey = computed(() => currentStandingScene.value?.scene || null)
++// 当前场景有待确认立绘时，打开详情就把它从「稍后处理」队列里放回对比弹窗，
++// 避免任务一直 pending_confirm 把提示词/重绘按钮全部锁死。
++watch(
++  [() => props.visible, () => props.character?.id, currentSceneKey, () => standingTask.value?.id, () => standingTask.value?.status],
++  ([visible, , , taskId, status]) => {
++    if (visible && taskId && status === 'pending_confirm') imageEditTasks.deferred.delete(taskId)
++  },
++  { immediate: true },
++)
+ // 对比框只跟随当前查看的场景。离开详情、切换角色或切换场景都不取消服务端任务。
+ watch([() => props.visible, () => props.character?.id, currentSceneKey], ([visible, characterId, scene], _, onCleanup) => {
+   if (!visible || !characterId || !scene || props.profileAdapter) return
+@@ -1539,6 +1760,25 @@ function shiftStandingScene(step, existingOnly = false) {
+ function prevStandingScene() { shiftStandingScene(-1) }
+ function nextStandingScene() { shiftStandingScene(1) }
+ 
++/** 只保存当前场景的立绘提示词，不重新出图 */
++async function saveStandingPrompt(prompt) {
++  const c = props.character
++  const scene = currentSceneKey.value
++  if (!c || !scene) return false
++  try {
++    const res = await api.saveSceneStandingPrompt(c.id, scene, String(prompt || '').trim())
++    if (props.character?.id !== c.id) return false
++    if (Array.isArray(res?.standings)) standingScenes.value = res.standings
++    standingPrompt.value = String(res?.prompt_text ?? prompt ?? '')
++    toastFn('立绘提示词已保存', 'success')
++    return true
++  } catch (e) {
++    console.error('saveStandingPrompt failed:', e)
++    toastFn(e?.message || '保存立绘提示词失败', 'error')
++    return false
++  }
++}
++
+ /**
+  * 生成**当前场景**的形象。
+  * @param {string} [prompt] - 传了就直接复用该提示词（「再次 Roll 图」），否则让 LLM 出新提示词
+@@ -1576,7 +1816,7 @@ function onStandingOverwritten(e) {
+   if (!c || !e?.detail || c.id !== e.detail.characterId) return
+   if (e.detail.scene) {
+     standingScenes.value = standingScenes.value.map(item => item.scene === e.detail.scene
+-      ? { ...item, image_url: e.detail.url, prompt_text: e.detail.promptText, is_fallback: false }
++      ? { ...item, image_url: e.detail.url, prompt_text: e.detail.promptText || item.prompt_text || '', is_fallback: false }
+       : item)
+     syncPromptFromScene()
+     return
+@@ -1665,6 +1905,8 @@ const standingPanel = reactive({
+   autoplayEnabled: computed(() => props.visible && !standingLightboxVisible.value),
+   requirement: standingRequirement,
+   hasPrompt: standingHasPrompt,
++  pendingConfirm: standingPendingConfirm,
++  openPending: openStandingPendingComparison,
+   generating: sceneGenerating,
+   busy: standingBusy,
+   switchLocked: sceneGenerating,
+@@ -1677,6 +1919,8 @@ const standingPanel = reactive({
+   tip: standingTip,
+   displayUrl: standingDisplayUrl,
+   mode: standingMode,
++  prompt: standingPrompt,
++  savePrompt: saveStandingPrompt,
+   // 四套场景形象（工装/私服/居家/睡衣）
+   scenes: standingScenes,
+   sceneIndex: standingSceneIdx,
+@@ -2147,4 +2391,19 @@ const displayStandingPanel = computed(() => props.profileAdapter?.standing || st
+ .detail-inline .form-group .fl { font-size: 12px; }
+ .detail-inline .form-hint { font-size: 10px; }
+ 
++.image-attr-toggle { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 10px 0 4px; }
++.image-attr-panel {
++  display: flex; flex-direction: column; gap: 10px;
++  border: 1px solid var(--border-strong); border-radius: 10px;
++  padding: 12px; margin: 8px 0 4px;
++  background: rgba(127, 127, 127, 0.06);
++}
++.image-attr-field { display: flex; flex-direction: column; gap: 5px; }
++.image-attr-field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
++.image-attr-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
++.scene-outfit-prompt-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
++.scene-outfit-prompt-row .ls-input { flex: 1; min-width: 0; }
++.outfit-prompt-modal { display: flex; flex-direction: column; gap: 10px; padding: 8px 0; }
++.outfit-prompt-error { margin: 0; color: var(--danger, #c0392b); font-size: 13px; }
++
+ </style>
+diff --git a/web-ui/src/views/StandingDisplayView.vue b/web-ui/src/views/StandingDisplayView.vue
+index 2ee7e5a..41acafd 100644
+--- a/web-ui/src/views/StandingDisplayView.vue
++++ b/web-ui/src/views/StandingDisplayView.vue
+@@ -1,6 +1,7 @@
+ <template>
+   <main ref="stage" class="standing-display" :class="{ paused: hidden, interacting: interaction.enabled, 'gravity-active': gravityActive }" aria-label="角色立绘展示">
+     <linshe-button v-if="!isDesktopWindow" class="show-self" variant="chip" size="sm" :active="selfView" @click="toggleSelf">{{ selfView ? '返回角色' : '我的立绘' }}</linshe-button>
++    <linshe-button v-if="!selfView && shown.characterId && shown.imageUrl" class="show-manager" size="sm" @click="openStandingManager">修改立绘/提示词</linshe-button>
+     <div ref="headroom" class="standing-headroom" aria-hidden="true" />
+     <Transition name="standing-character" mode="out-in">
+       <div v-if="selfView" key="self" class="self-view">
+@@ -57,7 +58,7 @@
+   <Sidebar v-if="sidebarReady && isMobile" :is-mobile="true" :mobile-open="mobileSidebarOpen" @char-selected="mobileSidebarOpen = false" />
+   <Toast ref="displayToast" />
+   <ExpressionStandingManager player :open="selfManager" @close="selfManager = false; refreshSelf()" />
+-  <ExpressionStandingManager :open="showStandingManager" :character="managedCharacter" @close="closeStandingManager" />
++  <ExpressionStandingManager :open="showStandingManager" :character="managedCharacter" :initial-slot-id="shown.resolvedSlotId || shown.slotId || 'normal'" auto-open-prompt @close="closeStandingManager" />
+ </template>
+ 
+ <script setup>
+@@ -197,6 +198,7 @@ onBeforeUnmount(() => {
+ @property --standing-sway-strength { syntax:"<number>"; inherits:false; initial-value:1; }
+ .standing-display-only .bg-geo,.standing-display-only .bg-pattern { display:none; }
+ .standing-display .show-self { position:absolute; top:16px; right:16px; z-index:10; pointer-events:auto; }
++.standing-display .show-manager { position:absolute; top:16px; left:16px; z-index:10; pointer-events:auto; }
+ .self-view { position:absolute; inset:0; display:grid; place-items:center; pointer-events:auto; }
+ .self-view img { width:100%; height:100%; position:absolute; object-fit:contain; object-position:bottom; }
+ .self-controls { position:absolute; bottom:20px; display:flex; gap:10px; align-items:center; max-width:95%; }
