@@ -519,6 +519,7 @@ async function submitWithRetry(rawPrompt, {
   outputScope, modContext, modNegative,
   normalizeCountTags = true,
   normalizeComfyCountTags = normalizeCountTags,
+  characterCaptions,
   signal,
 } = {}) {
   signal?.throwIfAborted();
@@ -526,7 +527,7 @@ async function submitWithRetry(rawPrompt, {
     // NovelAI receives the same prepared scene description and artist tags as ComfyUI,
     // but does not use either character or global LoRA data.
     const gameDimensions = scene === 'game' || outputScope === 'game';
-    return submitNovelaiImage(rawPrompt, { artist, onProgress, normalizeCountTags, signal, ...(gameDimensions ? { width, height, negativePrompt } : { negativePrompt: modNegative }) });
+    return submitNovelaiImage(rawPrompt, { artist, onProgress, normalizeCountTags, characterCaptions, signal, ...(gameDimensions ? { width, height, negativePrompt } : { negativePrompt: modNegative }) });
   }
 
   // 1. 汇总数量标签。需要保留原料原文的自然语言提示词会显式跳过此步。
