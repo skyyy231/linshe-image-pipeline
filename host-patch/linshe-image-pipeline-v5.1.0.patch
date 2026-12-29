@@ -406,6 +406,37 @@ index 6d1c216..2d9b061 100644
          ragQuery: `${config.user.nickname || '用户'}: ${userMessage}\n${character.display_name || '角色'}: ${talk}`,
          ragTimeoutMs: RAG_TIMEOUT_FAST_MS,
          onProgress: (p) => {
+diff --git a/agent-core/src/routes/groups.js b/agent-core/src/routes/groups.js
+index 6deaac2..8e149a3 100644
+--- a/agent-core/src/routes/groups.js
++++ b/agent-core/src/routes/groups.js
+@@ -49,7 +49,7 @@ function toISODate(sqliteDT) {
+ function getLastMessagePreview(groupId) {
+   const db = getDb();
+   const last = db.prepare(`
+-    SELECT m.id, m.role, m.content, m.images, c.display_name AS speaker_name
++    SELECT m.id, m.role, m.content, m.images, m.speaker, c.display_name AS speaker_name
+     FROM messages m
+     LEFT JOIN characters c ON c.id = m.speaker_character_id
+     WHERE m.conversation_id = ?
+@@ -65,7 +65,7 @@ function getLastMessagePreview(groupId) {
+     hasImages = Array.isArray(images) && images.length > 0;
+   } catch { /* invalid legacy image data is treated as no image */ }
+ 
+-  const speaker = last.role === 'user' ? '我' : (last.speaker_name || '角色');
++  const speaker = last.role === 'user' ? '我' : last.speaker === 'narrator' ? '旁白' : (last.speaker_name || '角色');
+   const content = String(last.content || '').trim();
+   return {
+     last_message: `${speaker}：${hasImages || !content ? '[图片]' : content.slice(0, 80)}`,
+@@ -308,7 +308,7 @@ router.get('/:id/messages', (req, res) => {
+   const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 20));
+   const before = Number(req.query.before) || 0;
+   const messages = db.prepare(`
+-    SELECT m.id, m.raw_id, m.role, m.content, m.images, m.seq, m.created_at,
++    SELECT m.id, m.raw_id, m.role, m.content, m.images, m.seq, m.created_at, m.speaker,
+            m.speaker_character_id, c.display_name AS speaker_name, c.avatar_path AS speaker_avatar
+     FROM messages m
+     LEFT JOIN characters c ON c.id = m.speaker_character_id
 diff --git a/agent-core/src/services/characterAppearance.js b/agent-core/src/services/characterAppearance.js
 new file mode 100644
 index 0000000..0ddc5c7
@@ -2667,6 +2698,65 @@ index 5ed6a6d..1a905c9 100644
 +.outfit-prompt-error { margin: 0; color: var(--danger, #c0392b); font-size: 13px; }
 +
  </style>
+diff --git a/web-ui/src/views/GroupChatView.vue b/web-ui/src/views/GroupChatView.vue
+index 06afbbb..6519fe7 100644
+--- a/web-ui/src/views/GroupChatView.vue
++++ b/web-ui/src/views/GroupChatView.vue
+@@ -73,8 +73,10 @@
+           <div
+             class="message"
+             :data-read-id="msg.role === 'assistant' ? msg.id : null"
+-            :class="[msg.role === 'user' ? 'user' : 'assistant', { 'msg-same-role': isSameSpeaker(idx) }]"
++            :class="[msg.role === 'user' ? 'user' : 'assistant', { 'msg-same-role': isSameSpeaker(idx), 'narrator': msg.speaker === 'narrator' }]"
+           >
++          <div v-if="msg.speaker === 'narrator'" class="narrator-text">{{ msg.content }}</div>
++          <template v-else>
+           <div
+             class="msg-avatar"
+             :class="{ 'avatar-clickable': msg.role !== 'user' && memberOf(msg) }"
+@@ -122,6 +124,7 @@
+               />
+             </div>
+           </div>
++          </template>
+           </div>
+           </template>
+ 
+@@ -588,6 +591,7 @@ function isSameSpeaker(idx) {
+   if (showTimeDivider(idx)) return false
+   const cur = store.visibleMessages[idx]
+   const prev = store.visibleMessages[idx - 1]
++  if (cur.speaker === 'narrator' || prev.speaker === 'narrator') return false
+   return cur.role === prev.role && cur.speaker_character_id === prev.speaker_character_id
+ }
+ 
+@@ -1301,6 +1305,8 @@ async function clearGroupAvatar() {
+ .message { display:flex; margin:3px 0; align-items:flex-start; gap:8px; }
+ .message.user { flex-direction:row-reverse; }
+ .message.assistant { flex-direction:row; }
++.message.narrator { justify-content:center; margin:6px 0; }
++.narrator-text { max-width:82%; text-align:center; color:var(--text-secondary); font-size:13px; line-height:1.75; font-style:italic; white-space:pre-wrap; }
+ 
+ .msg-avatar {
+   width:42px; height:42px; border-radius:50%; flex-shrink:0;
+diff --git a/web-ui/src/views/SettingsView.vue b/web-ui/src/views/SettingsView.vue
+index ee36d8f..784ae31 100644
+--- a/web-ui/src/views/SettingsView.vue
++++ b/web-ui/src/views/SettingsView.vue
+@@ -692,10 +692,10 @@
+ 
+         <div class="toggle-row">
+           <div>
+-            <div class="tl">私聊三段式</div>
+-            <div class="td">开启后，角色会在台词前后描写动作与场景。关闭后只显示台词，历史消息也同步切换。</div>
++            <div class="tl">三段式表达</div>
++            <div class="td">开启后，私聊和群聊里的角色都会在台词前后描写动作与场景。</div>
+           </div>
+-          <linshe-switch :model-value="settingsStore.privateChatNarration === true" :disabled="savingNarration || settingsStore.privateChatNarration === null" aria-label="私聊三段式" @change="saveNarration" />
++          <linshe-switch :model-value="settingsStore.privateChatNarration === true" :disabled="savingNarration || settingsStore.privateChatNarration === null" aria-label="三段式表达" @change="saveNarration" />
+         </div>
+ 
+         <div class="toggle-row freq-row">
 diff --git a/web-ui/src/views/StandingDisplayView.vue b/web-ui/src/views/StandingDisplayView.vue
 index 2ee7e5a..41acafd 100644
 --- a/web-ui/src/views/StandingDisplayView.vue
