@@ -36,6 +36,7 @@ docs/
 
 ### 提示词链路
 
+- 按当前模型/协议选格式：NAI V4/V5 native/official 用 `base + character captions`；NAI V3 / relay / ComfyUI(Anima) 用扁平 tag
 - 知识库注入修复：标签拆分匹配、compact 匹配、严格去重
 - 标签转换：宿主扁平 / `local.nai-prompt` NAI 分角色
 - 人数标签中性化：`1girl/1boy` → `1other`；`2girls/2boys` → `2others`
@@ -47,6 +48,7 @@ docs/
 ### 立绘
 
 - 默认/场景立绘注入固定人物属性和固定形象参考；出图前补固定外貌标签
+- 立绘生成器仍写自然语言描述，出图前统一转成 tag；NAI V4/V5 native/official 走 NAI 分角色规划，V3/relay/ComfyUI 走扁平 tag
 - 场景立绘提示词：查看/编辑/保存/按此提示词重绘
 - 待确认立绘任务不再把提示词和重绘按钮锁死；支持「查看待确认立绘」并自动弹对比
 - 表情立绘管理（normal / emoji:*）：

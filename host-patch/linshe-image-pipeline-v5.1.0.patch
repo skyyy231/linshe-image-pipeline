@@ -1392,6 +1392,49 @@ index 51758d5..e399f8b 100644
    const key = normalizeTagKey(tag);
    const existing = selected.find(item => item.key === key);
    if (existing) {
+diff --git a/agent-core/src/services/imagePromptProfile.js b/agent-core/src/services/imagePromptProfile.js
+new file mode 100644
+index 0000000..2986b75
+--- /dev/null
++++ b/agent-core/src/services/imagePromptProfile.js
+@@ -0,0 +1,37 @@
++import { config } from '../config.js';
++
++function normalizeFormat(value) {
++  return ['official', 'native', 'relay'].includes(value) ? value : 'relay';
++}
++
++/**
++ * 先判断当前生图模型/接口，再决定提示词格式。
++ * - NovelAI V4/V5 native/official：base + character captions（多角色）
++ * - NovelAI V3 / relay / ComfyUI(Anima)：扁平 tag 串
++ */
++export function resolveImagePromptProfile(opts = {}) {
++  const provider = String(opts.provider || opts.imageProvider || config.comfyui.imageProvider || 'comfyui').toLowerCase();
++  if (provider === 'novelai') {
++    const model = String(opts.novelaiModel || opts.model || config.comfyui.novelaiModel || '').trim();
++    const apiFormat = normalizeFormat(opts.novelaiApiFormat || opts.apiFormat || config.comfyui.novelaiApiFormat);
++    const modern = /^nai-diffusion-(4|5)-/i.test(model);
++    const supportsCharacterPlan = modern && apiFormat !== 'relay';
++    const family = model.startsWith('nai-diffusion-5-') ? 'nai-v5' : modern ? 'nai-v4' : 'nai-v3';
++    return {
++      provider: 'novelai',
++      model,
++      apiFormat,
++      family,
++      promptFormat: supportsCharacterPlan ? 'base+character-tags' : 'flat-tags',
++      supportsCharacterPlan,
++    };
++  }
++  return {
++    provider: 'comfyui',
++    model: String(opts.workflowMode || opts.comfyuiModel || '').trim() || 'anima',
++    apiFormat: 'native',
++    family: 'comfyui',
++    promptFormat: 'flat-tags',
++    supportsCharacterPlan: false,
++  };
++}
 diff --git a/agent-core/src/services/imagePromptTagifier.js b/agent-core/src/services/imagePromptTagifier.js
 new file mode 100644
 index 0000000..9e0265f
@@ -1612,7 +1655,7 @@ index 0000000..9e0265f
 +  return out;
 +}
 diff --git a/agent-core/src/services/imageSkill.js b/agent-core/src/services/imageSkill.js
-index 352b365..5404f09 100644
+index 352b365..1eefb7a 100644
 --- a/agent-core/src/services/imageSkill.js
 +++ b/agent-core/src/services/imageSkill.js
 @@ -1,4 +1,4 @@
@@ -1621,7 +1664,15 @@ index 352b365..5404f09 100644
  import { applyImagePrompt, applyImageLoras, imageContext } from '../mods/codeBindings.js';
  import { randomUUID } from 'node:crypto';
  /**
-@@ -34,6 +34,8 @@ import {
+@@ -26,6 +26,7 @@ import { animaLoaderNode, remapInputs, remapSlot } from './animaRemap.js';
+ import { collectSharedLoraTriggers } from './characterLoraPrompt.js';
+ import { reserveTownGeneration } from './town/townAIService.js';
+ import { config, getNovelaiApiKey } from '../config.js';
++import { resolveImagePromptProfile } from './imagePromptProfile.js';
+ import { matchesGlobalLoraScene } from '../utils/globalLora.js';
+ import { generateNovelaiImage } from './novelaiClient.js';
+ import {
+@@ -34,6 +35,8 @@ import {
  } from './imageServiceHealth.js';
  import { acquireSlot, releaseSlot } from './llmConcurrency.js';
  import { prepareImagePrompt } from './imagePromptPreparer.js';
@@ -1630,7 +1681,7 @@ index 352b365..5404f09 100644
  
  const _limitEnabled = () => config.features.serializeBackgroundLLM;
  import { ACTIVE_WORKFLOW, PRO_WORKFLOW, checkWorkflowHealth, resolveCustomWorkflowPath } from './workflowTemplates.js';
-@@ -126,18 +128,46 @@ export function findNegativeEncodeNode(wf) {
+@@ -126,18 +129,46 @@ export function findNegativeEncodeNode(wf) {
    return null;
  }
  
@@ -1681,7 +1732,7 @@ index 352b365..5404f09 100644
    const payload = await generateNovelaiImage(finalPrompt, {
      apiFormat: settings.novelaiApiFormat, url: settings.novelaiUrl,
      apiKey: getNovelaiApiKey(), proxyUrl: settings.novelaiProxyUrl,
-@@ -145,8 +175,11 @@ async function submitNovelaiImage(promptText, { onProgress, width, height, negat
+@@ -145,8 +176,11 @@ async function submitNovelaiImage(promptText, { onProgress, width, height, negat
      steps: settings.novelaiSteps, sampler: settings.novelaiSampler,
      noiseSchedule: settings.novelaiNoiseSchedule, scale: settings.novelaiGuidance,
      negativePrompt: negativePrompt ?? settings.novelaiNegativePrompt ?? '',
@@ -1693,7 +1744,7 @@ index 352b365..5404f09 100644
    const { images } = payload;
    onProgress?.({ phase: 'executed' });
    onProgress?.({ phase: 'done', imageCount: images.length, progress: 1 });
-@@ -486,6 +519,7 @@ async function submitWithRetry(rawPrompt, {
+@@ -486,6 +520,7 @@ async function submitWithRetry(rawPrompt, {
    outputScope, modContext, modNegative,
    normalizeCountTags = true,
    normalizeComfyCountTags = normalizeCountTags,
@@ -1701,7 +1752,7 @@ index 352b365..5404f09 100644
    signal,
  } = {}) {
    signal?.throwIfAborted();
-@@ -493,7 +527,7 @@ async function submitWithRetry(rawPrompt, {
+@@ -493,7 +528,7 @@ async function submitWithRetry(rawPrompt, {
      // NovelAI receives the same prepared scene description and artist tags as ComfyUI,
      // but does not use either character or global LoRA data.
      const gameDimensions = scene === 'game' || outputScope === 'game';
@@ -1710,7 +1761,15 @@ index 352b365..5404f09 100644
    }
  
    // 1. 汇总数量标签。需要保留原料原文的自然语言提示词会显式跳过此步。
-@@ -637,15 +671,107 @@ async function _execute(rawPrompt, opts) {
+@@ -617,6 +652,7 @@ async function _execute(rawPrompt, opts) {
+   const { signal } = opts;
+   signal?.throwIfAborted();
+   const provider = imageProviderForRequest(opts);
++  const promptProfile = resolveImagePromptProfile({ ...opts, provider });
+   const context = imageTrace(opts, provider);
+   const started = Date.now();
+   if (isImageProviderUnavailable(provider)) return unavailableWithTrace(context);
+@@ -637,15 +673,108 @@ async function _execute(rawPrompt, opts) {
        if (isImageProviderUnavailable(provider)) return unavailableImageResult();
        return await saveGameOutput(await submitWithRetry('', submissionOptions), opts);
      }
@@ -1751,15 +1810,16 @@ index 352b365..5404f09 100644
 +        }
 +      }
 +      try {
-+        const plan = await queryProvider('image.promptPlan', {
++        const plan = promptProfile.supportsCharacterPlan ? await queryProvider('image.promptPlan', {
 +          rawPrompt,
 +          provider,
-+          apiFormat: config.comfyui.novelaiApiFormat,
-+          model: config.comfyui.novelaiModel,
++          apiFormat: promptProfile.apiFormat,
++          model: promptProfile.model,
++          promptFormat: promptProfile.promptFormat,
 +          scene: opts.promptScene || opts.scene || 'chat',
 +          ragQuery: opts.ragQuery || '',
 +          imageCharacters: Array.isArray(opts.imageCharacters) ? opts.imageCharacters : [],
-+        });
++        }) : null;
 +        if (plan && typeof plan === 'object' && typeof plan.base === 'string' && Array.isArray(plan.characters)) {
 +          const characters = plan.characters
 +            .map(character => ({
@@ -1821,7 +1881,7 @@ index 352b365..5404f09 100644
      if (context) {
        const negative = provider === 'novelai' ? config.comfyui.novelaiNegativePrompt || ''
          : opts.negativePrompt ?? config.comfyui.negativePrompt ?? '';
-@@ -670,6 +796,11 @@ async function _execute(rawPrompt, opts) {
+@@ -670,6 +799,11 @@ async function _execute(rawPrompt, opts) {
          } : {}),
        });
      }
@@ -1833,7 +1893,7 @@ index 352b365..5404f09 100644
      opts.onPromptPrepared?.(promptRefined);
      if (_limitEnabled()) {
        await acquireSlot(signal);
-@@ -677,7 +808,7 @@ async function _execute(rawPrompt, opts) {
+@@ -677,7 +811,7 @@ async function _execute(rawPrompt, opts) {
      }
      signal?.throwIfAborted();
      if (isImageProviderUnavailable(provider)) return unavailableWithTrace(context);

@@ -26,6 +26,7 @@ import { animaLoaderNode, remapInputs, remapSlot } from './animaRemap.js';
 import { collectSharedLoraTriggers } from './characterLoraPrompt.js';
 import { reserveTownGeneration } from './town/townAIService.js';
 import { config, getNovelaiApiKey } from '../config.js';
+import { resolveImagePromptProfile } from './imagePromptProfile.js';
 import { matchesGlobalLoraScene } from '../utils/globalLora.js';
 import { generateNovelaiImage } from './novelaiClient.js';
 import {
@@ -651,6 +652,7 @@ async function _execute(rawPrompt, opts) {
   const { signal } = opts;
   signal?.throwIfAborted();
   const provider = imageProviderForRequest(opts);
+  const promptProfile = resolveImagePromptProfile({ ...opts, provider });
   const context = imageTrace(opts, provider);
   const started = Date.now();
   if (isImageProviderUnavailable(provider)) return unavailableWithTrace(context);
@@ -707,15 +709,16 @@ async function _execute(rawPrompt, opts) {
         }
       }
       try {
-        const plan = await queryProvider('image.promptPlan', {
+        const plan = promptProfile.supportsCharacterPlan ? await queryProvider('image.promptPlan', {
           rawPrompt,
           provider,
-          apiFormat: config.comfyui.novelaiApiFormat,
-          model: config.comfyui.novelaiModel,
+          apiFormat: promptProfile.apiFormat,
+          model: promptProfile.model,
+          promptFormat: promptProfile.promptFormat,
           scene: opts.promptScene || opts.scene || 'chat',
           ragQuery: opts.ragQuery || '',
           imageCharacters: Array.isArray(opts.imageCharacters) ? opts.imageCharacters : [],
-        });
+        }) : null;
         if (plan && typeof plan === 'object' && typeof plan.base === 'string' && Array.isArray(plan.characters)) {
           const characters = plan.characters
             .map(character => ({
