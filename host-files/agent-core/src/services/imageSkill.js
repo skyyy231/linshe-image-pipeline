@@ -677,7 +677,8 @@ async function _execute(rawPrompt, opts) {
     // ② 无 Mod 方案时走内置扁平标签转换（ComfyUI / relay / 默认回退）。
     // alreadyPrepared / disableRAG / skipOptimization 这些已经定稿的路径保持原样；
     // 失败时回退原描述，不阻塞生图。
-    const tagifyEligible = opts.tagify !== false && opts.alreadyPrepared !== true && opts.skipOptimization !== true && opts.disableRAG !== true;
+    // `tagify: true` 强制走一次转译：立绘等原本 disableRAG/alreadyPrepared 的路径也补上这一步。
+    const tagifyEligible = opts.tagify === true || (opts.tagify !== false && opts.alreadyPrepared !== true && opts.skipOptimization !== true && opts.disableRAG !== true);
     let structuredPrompt = null;
     let promptForPreparation = rawPrompt;
     let preparedCharacterCaptions = null;

@@ -23,7 +23,7 @@ import { parseStandingPrompts, runStandingBatch, frameStandingPrompt } from './e
 import { buildTouchLineMessages, readTouchLines, startTouchLines, hasTouchLines } from './standingTouchLines.js';
 import { getWorldIntegrationRule } from '../builtinRules.js';
 import { readStandingTouchLines } from './standingTouchSpeechRuntime.js';
-import { appendMissingFixedTags, ensureCharacterAppearance } from './characterAppearance.js';
+import { appendMissingFixedTags, characterFixedTags, ensureCharacterAppearance } from './characterAppearance.js';
 import { listSceneStandings } from './characterStanding.js';
 
 const CATEGORY = 'expression_standing';
@@ -394,8 +394,21 @@ export function startStandingBatch(id, { slotIds, requirement = '', outfitScene 
             promptForRender = appendMissingFixedTags(promptForRender, char);
           }
           const framedPrompt = frameStandingPrompt(promptForRender);
-          const result = await imageGenerator(framedPrompt, { ...opts, scene: 'portrait', workflowScene: null, promptScene: 'avatar', priority: 'high', disableRAG: true, alreadyPrepared: true, persistPreparation: false });
+          const result = await imageGenerator(framedPrompt, {
+            ...opts,
+            scene: 'portrait', workflowScene: null, promptScene: 'avatar', priority: 'high',
+            disableRAG: true, alreadyPrepared: true, persistPreparation: false,
+            tagify: true,
+            tagifyFeatureId: 'character.expressionStanding', tagifyLabel: '表情立绘提示词转标签',
+            imageCharacters: !player && char ? [{
+              id: char.id, name: char.name, displayName: char.display_name,
+              attributes: characterFixedTags(char),
+            }] : [],
+          });
           if (!result.success || !result.images?.length) throw new Error(result.error || '未返回立绘图片');
+          if (result.promptRefined) {
+            try { store.update(slot.id, 'prompt=?', [result.promptRefined]); } catch { /* 保留原 prompt，不影响出图 */ }
+          }
           await commitImage(id, slot.id, decodeImage(result.images[0].base64), { action: 'generate' });
         },
         failed: (slot, error) => {

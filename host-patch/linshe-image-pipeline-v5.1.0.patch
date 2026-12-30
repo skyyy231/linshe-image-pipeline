@@ -90,7 +90,7 @@ index 937981d..577ad43 100644
    const entry = running.find(item => item.id === id);
    const reader = entry?.providers.get(name);
 diff --git a/agent-core/src/routes/characters.js b/agent-core/src/routes/characters.js
-index 6c5dfed..8aab5a7 100644
+index 6c5dfed..8826972 100644
 --- a/agent-core/src/routes/characters.js
 +++ b/agent-core/src/routes/characters.js
 @@ -40,7 +40,9 @@ import { running as lifeRunning } from '../services/lifeTrajectories/repository.
@@ -293,17 +293,32 @@ index 6c5dfed..8aab5a7 100644
      // 立绘：全局 LoRA 按立绘场景过滤；工作流选择保持原样（不按场景走，沿用上次模式）
      scene: 'portrait',
      workflowScene: null,
-@@ -1595,7 +1729,8 @@ async function runStandingGeneration(char, promptText, { stageBase, onProgress,
+@@ -1570,6 +1704,14 @@ async function runStandingGeneration(char, promptText, { stageBase, onProgress,
+     modSubjects: { ids: [char.id], solo: true, outfitLocked },
+     priority: 'high',
+     disableRAG: true,
++    tagify: true,
++    tagifyFeatureId: 'character.standing',
++    tagifyLabel: '立绘提示词转标签',
++    tagifyTimeout: 30000,
++    imageCharacters: [{
++      id: char.id, name: char.name, displayName: char.display_name,
++      attributes: characterFixedTags(char),
++    }],
+     ragTimeoutMs: RAG_TIMEOUT_FAST_MS,
+     artist: standingArtist !== null ? standingArtist : config.comfyui.momentsArtist,
+     width: 768,
+@@ -1595,7 +1737,8 @@ async function runStandingGeneration(char, promptText, { stageBase, onProgress,
    fs.writeFileSync(stageBase + ext, Buffer.from(img.base64.replace(/^data:image\/\w+;base64,/, ''), 'base64'));
    return {
      filename: path.basename(stageBase) + ext,
 -    promptRefined: result.promptRefined || promptText,
 +    promptRefined: result.promptRefined || promptForRender,
-+    promptUsed: promptForRender,
++    promptUsed: result.promptRefined || promptForRender,
      sourceFilename: img.filename || 'comfy.png',
      wfMode: result.wfMode || getLastWorkflowMode(),
    };
-@@ -1641,7 +1776,7 @@ async function renderStandingImage(char, promptText) {
+@@ -1641,7 +1784,7 @@ async function renderStandingImage(char, promptText) {
    return commitStandingImage({
      characterId: char.id,
      pendingPath: path.join(getPendingDir(), staged.filename),
@@ -312,7 +327,7 @@ index 6c5dfed..8aab5a7 100644
      promptRefined: staged.promptRefined,
      sourceFilename: staged.sourceFilename,
      wfMode: staged.wfMode,
-@@ -1702,6 +1837,7 @@ router.post('/:id/generate-standing-task', async (req, res) => {
+@@ -1702,6 +1845,7 @@ router.post('/:id/generate-standing-task', async (req, res) => {
        run: async ({ stageBase, onProgress }) => {
          validateTarget();
          if (promptText.length < 10) {
@@ -320,7 +335,25 @@ index 6c5dfed..8aab5a7 100644
            onProgress({ stage: '准备立绘提示词' });
            console.log(`[generate-standing-task] Step 1/2: generating prompt for character "${char.display_name}" (mode: ${mode})${requirement ? ` (requirement: ${requirement.slice(0, 50)})` : ''}...`);
  
-@@ -1901,6 +2037,7 @@ async function generateSceneStandingPrompt(char, scene, requirement, mode, promp
+@@ -1827,7 +1971,7 @@ async function renderSceneStandingImage(char, promptText, scene, target) {
+   const staged = await runStandingGeneration(char, promptText, { stageBase, outfitLocked: true });
+   const pending = path.join(path.dirname(stageBase), staged.filename);
+   try {
+-    return commitSceneStandingImage(char.id, scene, promptText, pending, staged.sourceFilename, target);
++    return commitSceneStandingImage(char.id, scene, staged.promptUsed || promptText, pending, staged.sourceFilename, target);
+   } finally {
+     // 直接生成没有可由用户取消的确认任务。失败时只清理本次生成的暂存文件。
+     if (pending.startsWith(stageBase + '.')) { try { fs.unlinkSync(pending); } catch {} }
+@@ -1879,6 +2023,8 @@ function startSceneStandingTask(char, scene, promptText, beforeUrl, target, prep
+       meta.promptText = promptText;
+       onProgress({ stage: '绘制立绘' });
+       const staged = await runStandingGeneration(char, promptText, { stageBase, onProgress, outfitLocked: true });
++      promptText = staged.promptUsed || promptText;
++      meta.promptText = promptText;
+       sourceFilename = staged.sourceFilename;
+       validateTarget();
+       return staged;
+@@ -1901,6 +2047,7 @@ async function generateSceneStandingPrompt(char, scene, requirement, mode, promp
    // 复用已有提示词（「再次 Roll 图」）：跳过 LLM，直接出图
    let promptText = typeof prompt === 'string' ? prompt.trim() : '';
    if (promptText.length < 10) {
@@ -328,7 +361,7 @@ index 6c5dfed..8aab5a7 100644
      console.log(`[scene-standing] generating "${scene}" standing for "${char.display_name}"...`);
      const llmResult = await chatSync(buildStandingMessages(char, requirement, mode, scene), {
        temperature: 0.7,
-@@ -1920,6 +2057,23 @@ async function generateSceneStandingPrompt(char, scene, requirement, mode, promp
+@@ -1920,6 +2067,23 @@ async function generateSceneStandingPrompt(char, scene, requirement, mode, promp
  }
  
  
@@ -352,7 +385,7 @@ index 6c5dfed..8aab5a7 100644
  // POST /api/characters/:id/standings/generate — 生成指定场景立绘 Body: { scene, requirement? }
  router.post('/:id/standings/generate', async (req, res) => {
    const db = getDb();
-@@ -2310,6 +2464,27 @@ router.get('/:id/outfit-now', (req, res) => {
+@@ -2310,6 +2474,27 @@ router.get('/:id/outfit-now', (req, res) => {
  
  // POST /api/characters/:id/outfits/generate — 基于默认外观设计私服、居家、睡衣
  // Body: { save?, baseAppearance?, scenes?, instruction?, generateImages? }；自动生图返回后台 task_id，并先保存设计。
@@ -959,14 +992,14 @@ index a814181..8fdfcb4 100644
    return {
      messages,
 diff --git a/agent-core/src/services/expressionStandingService.js b/agent-core/src/services/expressionStandingService.js
-index 2e78459..e78a980 100644
+index 2e78459..e14aa64 100644
 --- a/agent-core/src/services/expressionStandingService.js
 +++ b/agent-core/src/services/expressionStandingService.js
 @@ -23,6 +23,8 @@ import { parseStandingPrompts, runStandingBatch, frameStandingPrompt } from './e
  import { buildTouchLineMessages, readTouchLines, startTouchLines, hasTouchLines } from './standingTouchLines.js';
  import { getWorldIntegrationRule } from '../builtinRules.js';
  import { readStandingTouchLines } from './standingTouchSpeechRuntime.js';
-+import { appendMissingFixedTags, ensureCharacterAppearance } from './characterAppearance.js';
++import { appendMissingFixedTags, characterFixedTags, ensureCharacterAppearance } from './characterAppearance.js';
 +import { listSceneStandings } from './characterStanding.js';
  
  const CATEGORY = 'expression_standing';
@@ -1008,20 +1041,36 @@ index 2e78459..e78a980 100644
    const prompt = typeof raw === 'string' ? raw.trim() : '';
    if (!/[a-z]{3}/i.test(prompt) || /\p{Script=Han}|^`{3}|^[{\[]/u.test(prompt)) {
      throw new Error('酒馆立绘提示词格式有误，请再试一次。');
-@@ -373,7 +388,12 @@ export function startStandingBatch(id, { slotIds, requirement = '', outfitScene
+@@ -373,9 +388,27 @@ export function startStandingBatch(id, { slotIds, requirement = '', outfitScene
            notify(id);
            const opts = JSON.parse(row.config_json);
            // 最终阀门：不论提示词来自本次生成、库里复用还是用户手改，进 ComfyUI 前一律补上固定前置（solo 开头）。
 -          const framedPrompt = frameStandingPrompt(player ? prompt.replace(/\bthe player\b/gi, () => getUserImageName()) : prompt);
+-          const result = await imageGenerator(framedPrompt, { ...opts, scene: 'portrait', workflowScene: null, promptScene: 'avatar', priority: 'high', disableRAG: true, alreadyPrepared: true, persistPreparation: false });
 +          let promptForRender = player ? prompt.replace(/\bthe player\b/gi, () => getUserImageName()) : prompt;
 +          if (!player && char) {
 +            try { await ensureCharacterAppearance(char); } catch { /* ignore */ }
 +            promptForRender = appendMissingFixedTags(promptForRender, char);
 +          }
 +          const framedPrompt = frameStandingPrompt(promptForRender);
-           const result = await imageGenerator(framedPrompt, { ...opts, scene: 'portrait', workflowScene: null, promptScene: 'avatar', priority: 'high', disableRAG: true, alreadyPrepared: true, persistPreparation: false });
++          const result = await imageGenerator(framedPrompt, {
++            ...opts,
++            scene: 'portrait', workflowScene: null, promptScene: 'avatar', priority: 'high',
++            disableRAG: true, alreadyPrepared: true, persistPreparation: false,
++            tagify: true,
++            tagifyFeatureId: 'character.expressionStanding', tagifyLabel: '表情立绘提示词转标签',
++            imageCharacters: !player && char ? [{
++              id: char.id, name: char.name, displayName: char.display_name,
++              attributes: characterFixedTags(char),
++            }] : [],
++          });
            if (!result.success || !result.images?.length) throw new Error(result.error || '未返回立绘图片');
++          if (result.promptRefined) {
++            try { store.update(slot.id, 'prompt=?', [result.promptRefined]); } catch { /* 保留原 prompt，不影响出图 */ }
++          }
            await commitImage(id, slot.id, decodeImage(result.images[0].base64), { action: 'generate' });
+         },
+         failed: (slot, error) => {
 diff --git a/agent-core/src/services/groupChatEngine.js b/agent-core/src/services/groupChatEngine.js
 index 87f3dfc..3d9c158 100644
 --- a/agent-core/src/services/groupChatEngine.js
@@ -1563,7 +1612,7 @@ index 0000000..9e0265f
 +  return out;
 +}
 diff --git a/agent-core/src/services/imageSkill.js b/agent-core/src/services/imageSkill.js
-index 352b365..d3ecc5e 100644
+index 352b365..5404f09 100644
 --- a/agent-core/src/services/imageSkill.js
 +++ b/agent-core/src/services/imageSkill.js
 @@ -1,4 +1,4 @@
@@ -1661,7 +1710,7 @@ index 352b365..d3ecc5e 100644
    }
  
    // 1. 汇总数量标签。需要保留原料原文的自然语言提示词会显式跳过此步。
-@@ -637,15 +671,106 @@ async function _execute(rawPrompt, opts) {
+@@ -637,15 +671,107 @@ async function _execute(rawPrompt, opts) {
        if (isImageProviderUnavailable(provider)) return unavailableImageResult();
        return await saveGameOutput(await submitWithRetry('', submissionOptions), opts);
      }
@@ -1672,7 +1721,8 @@ index 352b365..d3ecc5e 100644
 +    // ② 无 Mod 方案时走内置扁平标签转换（ComfyUI / relay / 默认回退）。
 +    // alreadyPrepared / disableRAG / skipOptimization 这些已经定稿的路径保持原样；
 +    // 失败时回退原描述，不阻塞生图。
-+    const tagifyEligible = opts.tagify !== false && opts.alreadyPrepared !== true && opts.skipOptimization !== true && opts.disableRAG !== true;
++    // `tagify: true` 强制走一次转译：立绘等原本 disableRAG/alreadyPrepared 的路径也补上这一步。
++    const tagifyEligible = opts.tagify === true || (opts.tagify !== false && opts.alreadyPrepared !== true && opts.skipOptimization !== true && opts.disableRAG !== true);
 +    let structuredPrompt = null;
 +    let promptForPreparation = rawPrompt;
 +    let preparedCharacterCaptions = null;
@@ -1771,7 +1821,7 @@ index 352b365..d3ecc5e 100644
      if (context) {
        const negative = provider === 'novelai' ? config.comfyui.novelaiNegativePrompt || ''
          : opts.negativePrompt ?? config.comfyui.negativePrompt ?? '';
-@@ -670,6 +795,11 @@ async function _execute(rawPrompt, opts) {
+@@ -670,6 +796,11 @@ async function _execute(rawPrompt, opts) {
          } : {}),
        });
      }
@@ -1783,7 +1833,7 @@ index 352b365..d3ecc5e 100644
      opts.onPromptPrepared?.(promptRefined);
      if (_limitEnabled()) {
        await acquireSlot(signal);
-@@ -677,7 +807,7 @@ async function _execute(rawPrompt, opts) {
+@@ -677,7 +808,7 @@ async function _execute(rawPrompt, opts) {
      }
      signal?.throwIfAborted();
      if (isImageProviderUnavailable(provider)) return unavailableWithTrace(context);

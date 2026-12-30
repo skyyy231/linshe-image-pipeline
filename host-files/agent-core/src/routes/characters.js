@@ -1704,6 +1704,14 @@ async function runStandingGeneration(char, promptText, { stageBase, onProgress, 
     modSubjects: { ids: [char.id], solo: true, outfitLocked },
     priority: 'high',
     disableRAG: true,
+    tagify: true,
+    tagifyFeatureId: 'character.standing',
+    tagifyLabel: '立绘提示词转标签',
+    tagifyTimeout: 30000,
+    imageCharacters: [{
+      id: char.id, name: char.name, displayName: char.display_name,
+      attributes: characterFixedTags(char),
+    }],
     ragTimeoutMs: RAG_TIMEOUT_FAST_MS,
     artist: standingArtist !== null ? standingArtist : config.comfyui.momentsArtist,
     width: 768,
@@ -1730,7 +1738,7 @@ async function runStandingGeneration(char, promptText, { stageBase, onProgress, 
   return {
     filename: path.basename(stageBase) + ext,
     promptRefined: result.promptRefined || promptForRender,
-    promptUsed: promptForRender,
+    promptUsed: result.promptRefined || promptForRender,
     sourceFilename: img.filename || 'comfy.png',
     wfMode: result.wfMode || getLastWorkflowMode(),
   };
@@ -1963,7 +1971,7 @@ async function renderSceneStandingImage(char, promptText, scene, target) {
   const staged = await runStandingGeneration(char, promptText, { stageBase, outfitLocked: true });
   const pending = path.join(path.dirname(stageBase), staged.filename);
   try {
-    return commitSceneStandingImage(char.id, scene, promptText, pending, staged.sourceFilename, target);
+    return commitSceneStandingImage(char.id, scene, staged.promptUsed || promptText, pending, staged.sourceFilename, target);
   } finally {
     // 直接生成没有可由用户取消的确认任务。失败时只清理本次生成的暂存文件。
     if (pending.startsWith(stageBase + '.')) { try { fs.unlinkSync(pending); } catch {} }
@@ -2015,6 +2023,8 @@ function startSceneStandingTask(char, scene, promptText, beforeUrl, target, prep
       meta.promptText = promptText;
       onProgress({ stage: '绘制立绘' });
       const staged = await runStandingGeneration(char, promptText, { stageBase, onProgress, outfitLocked: true });
+      promptText = staged.promptUsed || promptText;
+      meta.promptText = promptText;
       sourceFilename = staged.sourceFilename;
       validateTarget();
       return staged;
